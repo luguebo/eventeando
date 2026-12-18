@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventeando: qué hacer hoy en Bogotá</title>
+<meta name="description" content="Conciertos, teatro, cine, deporte y más en Bogotá, en un solo lugar y con filtros por fecha, tipo y costo.">
+<link rel="icon" type="image/png" href="logo-icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --terra: #b84a33;
+    --terra-hover: #9c3f27;
+    --shadow: 0 1px 2px rgba(156, 63, 39, .08), 0 8px 18px -10px rgba(156, 63, 39, .35);
+    --ink: #14183a;
+    --muted: #565b7a;
+    --line: #efcfc2;
+    --accent: #ffc62e;
+    --on-accent: #14183a;
+    --perforation: rgba(20, 24, 58, .38);
+    --sel-bg: #b84a33;
+    --sel-fg: #ffffff;
+    --free-fg: #0b6b49;
+    --free-bg: #d9f2e6;
+    --focus: #3b3fe0;
+    --font: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1126;
+      --surface: #181c3a;
+      --ink: #f1f2fa;
+      --muted: #a7acca;
+      --line: #2c3162;
+      --terra: #ff9378;
+      --terra-hover: #ffb09b;
+      --shadow: none;
+      --sel-bg: #ffc62e;
+      --sel-fg: #14183a;
+      --free-fg: #66dba8;
+      --free-bg: #12392f;
+      --focus: #9ea2ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1126;
+    --surface: #181c3a;
+    --ink: #f1f2fa;
+    --muted: #a7acca;
+    --line: #2c3162;
+    --terra: #ff9378;
+    --terra-hover: #ffb09b;
+    --shadow: none;
+    --sel-bg: #ffc62e;
+    --sel-fg: #14183a;
+    --free-fg: #66dba8;
+    --free-bg: #12392f;
+    --focus: #9ea2ff;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  button, input { font: inherit; color: inherit; }
+  a { color: inherit; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Cabecera y titular */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0 0; }
+  .brand { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+  .brand img { display: block; height: 3.5rem; width: auto; }
+  @media (max-width: 480px) { .brand img { height: 2.75rem; } }
+  .pilot { font-size: .875rem; color: var(--muted); }
+  .top-right { display: flex; align-items: center; gap: 1rem; }
+  .cta {
+    padding: .5rem 1.05rem; border-radius: 999px; background: var(--terra); color: #fff;
+    font-weight: 700; font-size: .95rem; text-decoration: none; white-space: nowrap;
+  }
+  .cta:hover { background: var(--terra-hover); }
+  .cta:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .hero { padding: 2.6rem 0 1.6rem; }
+  .hero h1 {
+    margin: 0;
+    max-width: 16ch;
+    font-size: clamp(2.5rem, 8.5vw, 5.2rem);
+    line-height: .98;
+    font-weight: 800;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .hero p { margin: 1rem 0 0; font-size: 1.1rem; color: var(--muted); }
+  .hero .link-btn { margin-left: .5rem; }
+  .link-btn {
+    padding: 0; border: 0; background: none; cursor: pointer;
+    color: var(--terra); font-weight: 600; text-decoration: underline; text-underline-offset: .2em;
+  }
+  .link-btn:hover { color: var(--terra-hover); }
+
+  /* Filtros */
+  .controls { display: grid; gap: .8rem; padding: .8rem 0 1rem; }
+  .search input {
+    width: 100%; padding: .8rem 1rem; border: 1.5px solid var(--line); border-radius: 999px;
+    background: var(--surface); font-size: 1rem;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
+  .seg, .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .pill {
+    padding: .45rem .95rem; border: 1.5px solid var(--line); border-radius: 999px;
+    background: var(--surface); cursor: pointer; font-size: .95rem; font-weight: 500;
+    transition: background-color .15s, color .15s, border-color .15s;
+  }
+  .pill:hover { border-color: var(--terra); }
+  .pill[aria-pressed="true"] { background: var(--sel-bg); border-color: var(--sel-bg); color: var(--sel-fg); font-weight: 600; }
+  .divider { width: 1px; align-self: stretch; background: var(--line); }
+  .pill:focus-visible, .link-btn:focus-visible, .search input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .count { margin: .4rem 0 1rem; color: var(--muted); font-size: .95rem; }
+
+  /* Boletas */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); gap: 1rem; padding: 0; margin: 0 0 3rem; list-style: none; }
+  .ticket {
+    --stub: 5.4rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--stub) 1fr;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color .15s, transform .15s;
+  }
+  .ticket::before, .ticket::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--stub) - .6rem);
+    width: 1.2rem; height: 1.2rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .ticket::before { top: -.6rem; }
+  .ticket::after { bottom: -.6rem; }
+  .ticket:hover { border-color: var(--terra); transform: translateY(-2px); }
+  .ticket:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .stub {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1rem .4rem;
+    background: var(--accent); color: var(--on-accent);
+    border-right: 2px dashed var(--perforation);
+    text-align: center; line-height: 1;
+  }
+  .stub .small { font-size: .8rem; font-weight: 600; }
+  .stub .day { margin: .2rem 0; font-size: 2.3rem; font-weight: 800; letter-spacing: -.03em; }
+  .stub .mon { font-size: .9rem; font-weight: 700; }
+  .stub .now { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+
+  .body { display: flex; flex-direction: column; gap: .4rem; padding: .95rem 1rem .95rem 1.1rem; min-width: 0; }
+  .when { margin: 0; font-size: .875rem; font-weight: 600; color: var(--muted); }
+  .title { margin: 0; font-size: 1.1rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: pretty; }
+  .title a { text-decoration: none; }
+  .title a::after { content: ""; position: absolute; inset: 0; }
+  .place { display: flex; gap: .35rem; align-items: flex-start; margin: 0; font-size: .925rem; color: var(--muted); }
+  .place svg { flex: none; margin-top: .2rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .35rem; }
+  .tag { padding: .12rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid var(--line); }
+  .tag.free { background: var(--free-bg); color: var(--free-fg); border-color: transparent; }
+  .desc {
+    margin: 0; font-size: .925rem; color: var(--muted);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .src { margin: 0; font-size: .8rem; color: var(--muted); }
+
+  /* Vacío y pie */
+  .empty { grid-column: 1 / -1; padding: 2.5rem 1rem; text-align: center; border: 1.5px dashed var(--line); border-radius: 14px; }
+  .empty p { margin: 0 0 .6rem; }
+  .foot { padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  .foot p { max-width: 62ch; margin: 0 0 .5rem; }
+
+  @media (max-width: 40rem) {
+    .hero { padding-top: 1.8rem; }
+    .pilot { display: none; }
+    .divider { display: none; }
+    /* Cada grupo de filtros en una sola fila deslizable: la primera boleta queda a la vista */
+    .row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: .5rem; }
+    .seg, .chips {
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+      margin: 0 -1rem; padding: 0 1rem;
+    }
+    .seg::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
+    .pill { flex: none; }
+    .ticket { --stub: 4.6rem; }
+    .stub .day { font-size: 2rem; }
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cta { color: #14183a; } }
+  :root[data-theme="dark"] .cta { color: #14183a; }
+  @media (prefers-reduced-motion: reduce) {
+    .ticket, .pill { transition: none; }
+    .ticket:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Eventeando, inicio"><picture><source media="(prefers-color-scheme: dark)" srcset="logo-oscuro.png"><img src="logo.png" alt="Eventeando" width="231" height="60"></picture></a>
+    <div class="top-right">
+      <span class="pilot">Piloto en Bogotá</span>
+      <a class="cta" href="publicar.html">Publica tu evento</a>
+    </div>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <h1 id="hero-title">Cargando los planes de hoy…</h1>
+    <p><span id="hero-sub"></span><button class="link-btn" id="hero-btn" type="button" hidden>Ver los de hoy</button></p>
+  </section>
+
+  <section class="controls" aria-label="Filtros">
+    <div class="search">
+      <label class="sr-only" for="q">Buscar eventos</label>
+      <input id="q" type="search" placeholder="Busca por nombre, lugar o tipo de plan" autocomplete="off">
+    </div>
+    <div class="row">
+      <div class="seg" id="seg-when" role="group" aria-label="Cuándo"></div>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="seg" id="seg-price" role="group" aria-label="Costo"></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Tipo de plan"></div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="grid" id="list"></ul>
+  <noscript><p>Esta página necesita JavaScript para mostrar los eventos.</p></noscript>
+
+  <footer class="foot">
+    <p>Eventeando es un piloto sin fines comerciales. Los eventos vienen de la <a href="https://bogota.gov.co/que-hacer/agenda-cultural" target="_blank" rel="noopener noreferrer">Agenda Cultural de Bogotá</a>, que enlaza a su página original en bogota.gov.co<span>, y de organizadores que los publican aquí</span>.<span> <a href="publicar.html">¿Organizas un evento? Publícalo gratis.</a></span></p>
+    <p id="updated"></p>
+  </footer>
+</div>
+
+<script src="events.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Fechas (todo como texto AAAA-MM-DD, hora local) ---------- */
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  var parse = function (s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  var addDays = function (s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+  var endOfMonth = function (s) { var d = parse(s); return iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)); };
+
+  var DOW = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+  var DOW_LONG = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var MON = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  var MON_LONG = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+  var short = function (s) { var d = parse(s); return d.getDate() + " " + MON[d.getMonth()]; };
+  var long = function (s) { var d = parse(s); return d.getDate() + " de " + MON_LONG[d.getMonth()]; };
+  var withDow = function (s) { var d = parse(s); return DOW_LONG[d.getDay()] + " " + long(s); };
+  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  var plain = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+
+  /* ---------- Estado ---------- */
+  var state = { q: "", when: "semana", price: "todos", cat: "todas" };
+  var events = [];
+  var today = iso(new Date());
+
+  var WHEN = [["hoy", "Hoy"], ["semana", "Esta semana"], ["mes", "Este mes"], ["todo", "Todo lo que viene"]];
+  var PRICE = [["todos", "Todos"], ["gratis", "Gratis"], ["pago", "De pago"]];
+
+  /* ---------- Datos ---------- */
+  function normalize(list) {
+    return list.map(function (e) {
+      var start = e.date_start || e.date_end, end = e.date_end || e.date_start;
+      if (!start || !e.title) return null;
+      // La fuente trae a veces fechas absurdas (p. ej. fin en el año 3036): se toma solo el inicio.
+      if (end > addDays(start, 400)) end = start;
+      return { title: e.title, url: e.url, category: e.category || "", place: e.place || "",
+               free: e.is_free, start: start, end: end < start ? start : end,
+               time: e.time_start || "", desc: e.description || "", organizer: e.organizer || "",
+               submitted: e.origin === "submitted" };
+    }).filter(Boolean).filter(function (e) { return e.end >= today; });
+  }
+
+  function load() {
+    if (Array.isArray(window.EVENTOS)) return Promise.resolve(window.EVENTOS);
+    return fetch("events.json").then(function (r) { return r.json(); });
+  }
+
+  /* ---------- Filtro y orden ---------- */
+  function effective(e) { return e.start > today ? e.start : today; }
+
+  function matches(e) {
+    if (state.when === "hoy" && !(e.start <= today && e.end >= today)) return false;
+    if (state.when === "semana" && !(e.start <= addDays(today, 6) && e.end >= today)) return false;
+    if (state.when === "mes" && !(e.start <= endOfMonth(today) && e.end >= today)) return false;
+    if (state.price === "gratis" && e.free !== 1) return false;
+    if (state.price === "pago" && e.free !== 0) return false;
+    if (state.cat === "__otros" && e.category) return false;
+    if (state.cat !== "todas" && state.cat !== "__otros" && e.category !== state.cat) return false;
+    if (state.q) {
+      var hay = plain(e.title + " " + e.place + " " + e.category + " " + e.organizer);
+      if (!state.q.split(" ").every(function (w) { return hay.indexOf(w) !== -1; })) return false;
+    }
+    return true;
+  }
+
+  function sorter(a, b) {
+    var d = effective(a).localeCompare(effective(b));
+    if (d) return d;
+    var ma = a.start !== a.end ? 1 : 0, mb = b.start !== b.end ? 1 : 0;
+    return ma - mb || a.title.localeCompare(b.title, "es");
+  }
+
+  /* ---------- Piezas visuales ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function safeUrl(u) {
+    try { var x = new URL(u); return (x.protocol === "https:" || x.protocol === "http:") ? x.href : null; }
+    catch (err) { return null; }
+  }
+
+  function clock(t) {
+    var m = /^(\d{2}):(\d{2})$/.exec(t || "");
+    if (!m) return "";
+    var h = Number(m[1]);
+    return ", a las " + (h % 12 || 12) + ":" + m[2] + (h >= 12 ? " p. m." : " a. m.");
+  }
+
+  function whenText(e) {
+    var at = clock(e.time);
+    if (e.start === e.end) return (e.start === today ? "Hoy, " + long(e.start) : cap(withDow(e.start))) + at;
+    if (e.start <= today) return "En curso, hasta el " + long(e.end) + at;
+    return "Del " + short(e.start) + " al " + short(e.end) + at;
+  }
+
+  function stub(e) {
+    var s = el("div", "stub"); s.setAttribute("aria-hidden", "true");
+    var ongoing = e.start <= today && e.end > e.start;
+    if (e.start === e.end && e.start === today) {
+      s.appendChild(el("span", "now", "Hoy"));
+      return s;
+    }
+    var d = parse(ongoing ? e.end : e.start);
+    s.appendChild(el("span", "small", ongoing ? "Hasta" : DOW[d.getDay()]));
+    s.appendChild(el("span", "day", String(d.getDate())));
+    s.appendChild(el("span", "mon", MON[d.getMonth()]));
+    return s;
+  }
+
+  var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+  function ticket(e) {
+    var li = el("li", "ticket");
+    li.appendChild(stub(e));
+    var body = el("div", "body");
+    body.appendChild(el("p", "when", whenText(e)));
+    var h = el("h3", "title");
+    var href = safeUrl(e.url);
+    if (href) {
+      var a = el("a", null, e.title);
+      a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+      h.appendChild(a);
+    } else { h.textContent = e.title; }
+    body.appendChild(h);
+    if (e.place) {
+      var p = el("p", "place"); p.innerHTML = PIN; p.appendChild(el("span", null, e.place));
+      body.appendChild(p);
+    }
+    if (e.desc) body.appendChild(el("p", "desc", e.desc));
+    var tags = el("div", "tags");
+    if (e.free === 1) tags.appendChild(el("span", "tag free", "Gratis"));
+    if (e.free === 0) tags.appendChild(el("span", "tag", "De pago"));
+    if (e.category) tags.appendChild(el("span", "tag", e.category));
+    if (tags.childNodes.length) body.appendChild(tags);
+    body.appendChild(el("p", "src", e.submitted ? "Publicado por " + e.organizer : "Ver en bogota.gov.co"));
+    li.appendChild(body);
+    return li;
+  }
+
+  function pills(host, items, key) {
+    host.textContent = "";
+    items.forEach(function (it) {
+      var b = el("button", "pill", it[1]);
+      b.type = "button"; b.dataset.key = key; b.dataset.value = it[0];
+      b.setAttribute("aria-pressed", String(state[key] === it[0]));
+      host.appendChild(b);
+    });
+  }
+
+  function categories() {
+    var counts = {}, otros = 0;
+    events.forEach(function (e) { if (e.category) counts[e.category] = (counts[e.category] || 0) + 1; else otros++; });
+    var list = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, "es"); })
+      .map(function (c) { return [c, c]; });
+    list.unshift(["todas", "Todos los tipos"]);
+    if (otros) list.push(["__otros", "Otros"]);
+    return list;
+  }
+
+  /* ---------- Render ---------- */
+  function renderHero() {
+    var n = events.filter(function (e) { return e.start <= today && e.end >= today; }).length;
+    var title = n === 0 ? "Hoy no hay planes registrados en Bogotá."
+              : n === 1 ? "Hoy hay 1 plan en Bogotá."
+              : "Hoy hay " + n + " planes en Bogotá.";
+    document.getElementById("hero-title").textContent = title;
+    document.getElementById("hero-sub").textContent = cap(withDow(today));
+    document.getElementById("hero-btn").hidden = n === 0;
+  }
+
+  function render() {
+    pills(document.getElementById("seg-when"), WHEN, "when");
+    pills(document.getElementById("seg-price"), PRICE, "price");
+    pills(document.getElementById("chips"), categories(), "cat");
+
+    var shown = events.filter(matches).sort(sorter);
+    var list = document.getElementById("list");
+    list.textContent = "";
+    shown.forEach(function (e) { list.appendChild(ticket(e)); });
+
+    var count = document.getElementById("count");
+    if (!shown.length) {
+      count.textContent = "";
+      var li = el("li", "empty");
+      li.appendChild(el("p", null, "No hay eventos con estos filtros."));
+      var b = el("button", "link-btn", "Quitar los filtros"); b.type = "button"; b.id = "reset";
+      li.appendChild(b);
+      list.appendChild(li);
+    } else {
+      count.textContent = shown.length === 1 ? "1 evento" : shown.length + " eventos";
+    }
+  }
+
+  /* ---------- Eventos de la página ---------- */
+  document.addEventListener("click", function (ev) {
+    var pill = ev.target.closest(".pill");
+    if (pill) { state[pill.dataset.key] = pill.dataset.value; render(); return; }
+    if (ev.target.id === "hero-btn") { state.when = "hoy"; render(); document.getElementById("count").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (ev.target.id === "reset") {
+      state = { q: "", when: "todo", price: "todos", cat: "todas" };
+      document.getElementById("q").value = "";
+      render();
+    }
+  });
+  document.getElementById("q").addEventListener("input", function (ev) {
+    state.q = plain(ev.target.value.trim());
+    render();
+  });
+
+  /* ---------- Arranque ---------- */
+  load().then(function (raw) {
+    events = normalize(raw);
+    renderHero();
+    render();
+    var up = window.EVENTOS_ACTUALIZADO;
+    document.getElementById("updated").textContent = up ? "Datos actualizados el " + long(up) + " de " + up.slice(0, 4) + "." : "";
+  }).catch(function () {
+    document.getElementById("hero-title").textContent = "No se pudieron cargar los eventos.";
+    document.getElementById("hero-sub").textContent = "Ejecuta python crawler.py para generar events.js y vuelve a abrir esta página.";
+  });
+})();
+</script>
+</body>
+</html>
