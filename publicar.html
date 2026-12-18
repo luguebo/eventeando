@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publica tu evento en Eventeando</title>
+<meta name="description" content="Publica gratis tu evento en Eventeando. Lo revisamos y aparece junto a los demás planes de Bogotá.">
+<link rel="icon" type="image/png" href="logo-icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #ffffff; --ink: #14183a; --muted: #565b7a; --line: #efcfc2;
+    --field-line: #d9b8a9; --accent: #ffc62e; --terra: #b84a33; --terra-hover: #9c3f27;
+    --danger: #b3261e; --ok-bg: #fff6d6; --focus: #3b3fe0;
+    --font: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1126; --surface: #181c3a; --ink: #f1f2fa; --muted: #a7acca; --line: #2c3162;
+      --field-line: #3c4280; --terra: #ff9378; --terra-hover: #ffb09b; --danger: #ff8a80;
+      --ok-bg: #2a2748; --focus: #9ea2ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1rem; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1rem 4rem; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0 0; }
+  .brand { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+  .brand img { width: 2.25rem; height: 2.25rem; }
+  .back { color: var(--terra); font-weight: 600; text-underline-offset: .2em; }
+  h1 { margin: 2rem 0 .6rem; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.02; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
+  .lead { margin: 0 0 1.6rem; color: var(--muted); font-size: 1.05rem; max-width: 52ch; }
+  .banner { margin: 0 0 1.4rem; padding: .8rem 1rem; border-radius: 12px; background: var(--ok-bg); border: 1.5px solid var(--accent); }
+  .banner code { font-weight: 600; }
+  form { display: grid; gap: 1.2rem; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .grid2 { display: grid; gap: 1.2rem; }
+  @media (min-width: 36rem) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: .35rem; align-content: start; }
+  label, legend { font-weight: 600; padding: 0; }
+  .hint { color: var(--muted); font-size: .875rem; font-weight: 400; }
+  input[type=text], input[type=email], input[type=url], input[type=date], input[type=time], select, textarea {
+    width: 100%; padding: .75rem .9rem; border: 1.5px solid var(--field-line); border-radius: 12px;
+    background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; min-height: 3rem;
+  }
+  textarea { resize: vertical; min-height: 6rem; }
+  [aria-invalid="true"] { border-color: var(--danger) !important; }
+  .error { margin: 0; color: var(--danger); font-size: .9rem; font-weight: 600; }
+  .error:empty { display: none; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, .back:focus-visible,
+  .choices label:has(input:focus-visible), .consent:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .choices label {
+    position: relative; display: inline-flex; align-items: center; min-height: 3rem; padding: .5rem 1.2rem;
+    border: 1.5px solid var(--field-line); border-radius: 999px; background: var(--surface); cursor: pointer; font-weight: 500;
+  }
+  .choices input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choices label:has(input:checked) { background: var(--terra); border-color: var(--terra); color: #fff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .choices label:has(input:checked) { color: #14183a; } }
+  .consent { display: flex; gap: .7rem; align-items: flex-start; padding: .9rem 1rem; border: 1.5px solid var(--line); border-radius: 12px; }
+  .consent input { flex: none; width: 1.4rem; height: 1.4rem; margin: .1rem 0 0; accent-color: var(--terra); }
+  .consent label { font-weight: 500; }
+  .privacy { margin: 0; color: var(--muted); font-size: .9rem; }
+  .btn {
+    justify-self: start; min-height: 3rem; padding: .8rem 1.6rem; border: 0; border-radius: 999px;
+    background: var(--terra); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) { .btn { color: #14183a; } }
+  .btn:hover { background: var(--terra-hover); }
+  .btn[disabled] { opacity: .6; cursor: wait; }
+  .btn.ghost { background: none; color: var(--terra); border: 1.5px solid var(--terra); }
+  .formerror { margin: 0; padding: .8rem 1rem; border-radius: 12px; border: 1.5px solid var(--danger); color: var(--danger); font-weight: 600; }
+  .formerror:empty { display: none; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .done { display: grid; gap: .8rem; justify-items: start; padding: 1.6rem 1.4rem; border-radius: 14px; border: 1px solid var(--line); border-left: 8px solid var(--accent); }
+  .done h2 { margin: 0; font-size: 1.6rem; letter-spacing: -.02em; }
+  .done p { margin: 0; max-width: 50ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .4rem; }
+  .actions a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) { .btn { transition: background-color .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><img src="logo-icono.png" alt="" width="36" height="36">Eventeando</a>
+    <a class="back" href="index.html">Volver a los planes</a>
+  </header>
+
+  <h1>Publica tu evento, gratis.</h1>
+  <p class="lead">Cuéntanos qué vas a hacer y dónde. Lo revisamos y, si todo está bien, aparece junto a los demás planes de Bogotá.</p>
+
+  <p class="banner" id="offline" hidden>Esta página necesita el servidor para enviar eventos. Abre una consola en la carpeta Eventeando, escribe <code>python servidor.py</code> y entra a <code>http://localhost:8000/publicar.html</code>.</p>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="title">Nombre del evento</label>
+      <input type="text" id="title" name="title" maxlength="120" autocomplete="off" required aria-describedby="err-title">
+      <p class="error" id="err-title" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="category">Tipo de plan</label>
+      <select id="category" name="category" required aria-describedby="err-category">
+        <option value="">Elige uno</option>
+        <option>Conciertos</option><option>Cine</option><option>Teatro</option><option>Deportes</option>
+        <option>Académico</option><option>Taller o curso</option><option>Feria o festival</option>
+        <option>Cultural</option><option>Otros</option>
+      </select>
+      <p class="error" id="err-category" role="alert"></p>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="date_start">Fecha de inicio</label>
+        <input type="date" id="date_start" name="date_start" required aria-describedby="err-date_start">
+        <p class="error" id="err-date_start" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="date_end">Fecha de fin <span class="hint">(si dura varios días)</span></label>
+        <input type="date" id="date_end" name="date_end" aria-describedby="err-date_end">
+        <p class="error" id="err-date_end" role="alert"></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="time_start">Hora de inicio <span class="hint">(opcional)</span></label>
+      <input type="time" id="time_start" name="time_start" aria-describedby="err-time_start">
+      <p class="error" id="err-time_start" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="place">Lugar</label>
+      <input type="text" id="place" name="place" maxlength="150" autocomplete="off" required aria-describedby="hint-place err-place">
+      <span class="hint" id="hint-place">Nombre del sitio y barrio o dirección.</span>
+      <p class="error" id="err-place" role="alert"></p>
+    </div>
+
+    <fieldset class="field" aria-describedby="err-cost">
+      <legend>Entrada</legend>
+      <div class="choices">
+        <label><input type="radio" name="cost" value="gratis" required> Gratis</label>
+        <label><input type="radio" name="cost" value="pago"> De pago</label>
+      </div>
+      <p class="error" id="err-cost" role="alert"></p>
+    </fieldset>
+
+    <div class="field">
+      <label for="url">Enlace con más información <span class="hint">(opcional)</span></label>
+      <input type="url" id="url" name="url" maxlength="300" placeholder="https://" autocomplete="off" aria-describedby="err-url">
+      <p class="error" id="err-url" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="description">Descripción corta <span class="hint">(opcional)</span></label>
+      <textarea id="description" name="description" maxlength="300" aria-describedby="hint-description err-description"></textarea>
+      <span class="hint" id="hint-description"><span id="count">0</span> de 300 caracteres</span>
+      <p class="error" id="err-description" role="alert"></p>
+    </div>
+
+    <fieldset class="field" aria-describedby="err-organizer_kind">
+      <legend>¿Quién organiza?</legend>
+      <div class="choices">
+        <label><input type="radio" name="organizer_kind" value="entidad" required> Alcaldía o entidad pública</label>
+        <label><input type="radio" name="organizer_kind" value="organizacion"> Organización o colectivo</label>
+        <label><input type="radio" name="organizer_kind" value="persona"> Persona o empresa</label>
+      </div>
+      <p class="error" id="err-organizer_kind" role="alert"></p>
+    </fieldset>
+
+    <div class="field">
+      <label for="organizer">Nombre de quien organiza</label>
+      <input type="text" id="organizer" name="organizer" maxlength="100" autocomplete="organization" required aria-describedby="err-organizer">
+      <p class="error" id="err-organizer" role="alert"></p>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="contact_name">Tu nombre</label>
+        <input type="text" id="contact_name" name="contact_name" maxlength="100" autocomplete="name" required aria-describedby="err-contact_name">
+        <p class="error" id="err-contact_name" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="contact_email">Tu correo</label>
+        <input type="email" id="contact_email" name="contact_email" maxlength="120" autocomplete="email" required aria-describedby="err-contact_email">
+        <p class="error" id="err-contact_email" role="alert"></p>
+      </div>
+    </div>
+    <p class="privacy">Tu nombre y tu correo no se publican. Solo los ve el equipo de Eventeando, para escribirte si hace falta aclarar algo de este evento.</p>
+
+    <div class="hp" aria-hidden="true"><label>No llenes este campo <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="field">
+      <div class="consent">
+        <input type="checkbox" id="consent" name="consent" aria-describedby="err-consent">
+        <label for="consent">Confirmo que puedo publicar este evento y autorizo a Eventeando a usar mi nombre y mi correo para contactarme sobre este envío.</label>
+      </div>
+      <p class="error" id="err-consent" role="alert"></p>
+    </div>
+
+    <p class="formerror" id="formerror" role="alert"></p>
+    <button class="btn" type="submit" id="send">Enviar evento</button>
+  </form>
+
+  <section class="done" id="done" hidden aria-live="polite" tabindex="-1">
+    <h2>Recibimos tu evento.</h2>
+    <p>Lo vamos a revisar. Si todo está bien, aparece en Eventeando. Si necesitamos aclarar algo, te escribimos al correo que dejaste.</p>
+    <div class="actions">
+      <button class="btn ghost" type="button" id="another">Enviar otro evento</button>
+      <a class="btn" href="index.html">Ver los planes</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("form");
+  var FIELDS = ["title", "category", "date_start", "date_end", "time_start", "place", "url", "description",
+                "organizer", "contact_name", "contact_email"];
+
+  // En tu PC (localhost) se usa el servidor local; en eventeando.lat, el intermediario de Cloudflare
+  var LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var ENDPOINT = LOCAL ? "/api/enviar" : "https://eventeando-formulario.luguebo.workers.dev";
+
+  if (location.protocol === "file:") document.getElementById("offline").hidden = false;
+
+  // Fechas: no se puede elegir un día que ya pasó
+  var d = new Date(), pad = function (n) { return String(n).padStart(2, "0"); };
+  var today = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  var start = document.getElementById("date_start"), end = document.getElementById("date_end");
+  start.min = today; end.min = today;
+  start.addEventListener("change", function () { end.min = start.value || today; });
+
+  var desc = document.getElementById("description");
+  desc.addEventListener("input", function () { document.getElementById("count").textContent = String(desc.value.length); });
+
+  function clearErrors() {
+    document.querySelectorAll(".error").forEach(function (p) { p.textContent = ""; });
+    document.querySelectorAll("[aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
+    document.getElementById("formerror").textContent = "";
+  }
+
+  function showErrors(errors) {
+    var first = null;
+    Object.keys(errors).forEach(function (key) {
+      var p = document.getElementById("err-" + key);
+      if (!p) { document.getElementById("formerror").textContent = errors[key]; return; }
+      p.textContent = errors[key];
+      var control = form.elements[key];
+      var node = control && control.length && control.tagName !== "SELECT" ? control[0] : control;
+      if (node) { node.setAttribute("aria-invalid", "true"); if (!first) first = node; }
+    });
+    if (first) first.focus();
+  }
+
+  function collect() {
+    var data = {};
+    FIELDS.forEach(function (k) { data[k] = form.elements[k].value; });
+    var cost = form.querySelector('input[name="cost"]:checked');
+    var kind = form.querySelector('input[name="organizer_kind"]:checked');
+    data.cost = cost ? cost.value : "";
+    data.organizer_kind = kind ? kind.value : "";
+    data.consent = document.getElementById("consent").checked;
+    data.website = document.getElementById("website").value;
+    return data;
+  }
+
+  // Al corregir un campo, se quita su aviso de error
+  function clearField(ev) {
+    var key = ev.target.name || ev.target.id;
+    var p = document.getElementById("err-" + key);
+    if (p) p.textContent = "";
+    form.querySelectorAll('[name="' + key + '"]').forEach(function (n) { n.removeAttribute("aria-invalid"); });
+  }
+  form.addEventListener("input", clearField);
+  form.addEventListener("change", clearField);
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    clearErrors();
+    var btn = document.getElementById("send");
+    btn.disabled = true; btn.textContent = "Enviando…";
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(collect()) })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+      .then(function (res) {
+        if (res.status === 200) {
+          form.hidden = true;
+          var done = document.getElementById("done");
+          done.hidden = false; done.focus();
+          window.scrollTo(0, 0);
+        } else if (res.body && res.body.errors) {
+          showErrors(res.body.errors);
+        } else {
+          document.getElementById("formerror").textContent = (res.body && res.body.error) || "No se pudo enviar el evento. Intenta de nuevo.";
+        }
+      })
+      .catch(function () {
+        document.getElementById("formerror").textContent = "No pudimos enviar el evento. Revisa tu conexión e intenta de nuevo.";
+      })
+      .then(function () { btn.disabled = false; btn.textContent = "Enviar evento"; });
+  });
+
+  document.getElementById("another").addEventListener("click", function () {
+    form.reset(); clearErrors();
+    document.getElementById("count").textContent = "0";
+    document.getElementById("done").hidden = true;
+    form.hidden = false;
+    document.getElementById("title").focus();
+  });
+})();
+</script>
+</body>
+</html>
