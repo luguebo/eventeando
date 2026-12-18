@@ -1,85 +1,5 @@
 window.EVENTOS = [
   {
-    "id": "9fe29cde2a920f2e",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Este domingo 22 y lunes festivo 23 de marzo, haz deporte en Bogotá y sube por el Sendero de Monserrate",
-    "url": "https://bogota.gov.co/que-hacer/recreacion-y-deporte/planes-bogota-sube-monserrate-domingo-22-y-lunes-23-de-marzo-2026",
-    "category": null,
-    "date_start": "2026-03-22",
-    "date_end": "3036-03-23",
-    "place": "Cerro de Monserrate de Bogotá",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "bb6df2206b5b4907",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Ágatha Ruíz de la Prada llega a Bogotá: la moda con propósito se toma la capital con encuentro este sábado 25 de abril",
-    "url": "https://bogota.gov.co/que-hacer/cultura/encuentro-moda-con-proposito-en-bogota-y-agatha-ruiz-de-la-prada-2026",
-    "category": null,
-    "date_start": "2026-04-25",
-    "date_end": "2206-04-25",
-    "place": "Centro Felicidad (CEFE) Chapin",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "64c5af7556e2290f",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Bogotá celebra la moda, el diseño, la gastronomía y el talento local en el Día de la Madre: Feria EVA Spring 7 al 10 de mayo",
-    "url": "https://bogota.gov.co/que-hacer/cultura/planes-dia-de-la-madre-en-bogota-feria-eva-spring-7-al-10-de-mayo-2026",
-    "category": null,
-    "date_start": "2026-05-07",
-    "date_end": "2027-05-10",
-    "place": "Parque de la 93 y la Esquina 9",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "c858bde10aaaf153",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Día del Padre: regala detalles hechos por emprendedores de 'Hecho en Bogotá' este sábado 13 de junio",
-    "url": "https://bogota.gov.co/que-hacer/cultura/planes-dia-de-la-padre-en-hecho-en-bogota-sabado-13-de-junio-de-2026",
-    "category": null,
-    "date_start": "2026-06-13",
-    "date_end": "2206-06-13",
-    "place": "Plaza Fundacional de Fontibón,",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "fd08acf50196dd7c",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Visita los Mercados Campesinos de Bogotá: compra lácteos, frutas, verduras y más este 27 y 28 de junio",
-    "url": "https://bogota.gov.co/que-hacer/cultura/planes-en-bogota-compra-en-mercados-campesinos-27-y-28-de-junio-2026",
-    "category": null,
-    "date_start": "2026-06-27",
-    "date_end": "2206-06-27",
-    "place": "Varios escenarios de Bogotá",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
-  },
-  {
     "id": "54bd60a2a9c964a0",
     "source": "bogota_agenda_cultural",
     "origin": "tracked",
@@ -93,7 +13,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-09/planes-gratis-en-bogota-exposicion-en-la-galeria-de-la-cinemateca-2026%20%282%29.png"
   },
   {
     "id": "782df51bcafafaa0",
@@ -109,23 +30,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "776e6825ac43d9d5",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Disfruta del fascinante mundo del flamenco con curso gratis ¡Asiste el viernes 20 de noviembre!",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-11/clases-gratis-de-flamenco-para-principiantes-en-bogota-noviembre-20",
-    "category": null,
-    "date_start": "2026-11-19",
-    "date_end": "2026-12-17",
-    "place": "Casona de la Danza",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/personajes-de-pombo-llegan-al-centro-de-bogota-este-16-octubre-2026%20%281%29.png"
   },
   {
     "id": "790c7fb32bda01cf",
@@ -141,7 +47,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-bogota-biblovacaciones-del-1-al-20-de-noviembre-2026.png"
   },
   {
     "id": "8ab9c14840a13d66",
@@ -157,7 +64,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-es-cultura-programacion-idartes-diciembre-2026.png"
   },
   {
     "id": "de4c566bda9b88cc",
@@ -173,7 +81,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/bogota-ilumina-usaquen-con-cartas%2C-buzones-y-regalos-en-ruta-navidena.png"
   },
   {
     "id": "ef346bd020fe5fc5",
@@ -189,7 +98,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/planes-gratis-musica-coral-navidena-bogota-9-al-19-de-diciembre-2026.png"
   },
   {
     "id": "c074cde0abeef60e",
@@ -205,7 +115,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-bogota-retrospectiva-cinematografica-pedro-almodovar-cinemateca.png"
   },
   {
     "id": "b55434d6ca9ca309",
@@ -221,7 +132,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/navidad-es-cultura-2026-con-arte%2C-memoria-y-mas-en-el-centro-de-bogota%20%281%29.png"
   },
   {
     "id": "3ab1386719db7292",
@@ -237,23 +149,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "8c7544bded0959d2",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Espectáculos de Navidad es Cultura, Gran Baile Mayor y más en los IMPERDIBLES",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-y-eventos-imperdibles-en-bogota-del-11-al-17-de-diciembre-2026",
-    "category": null,
-    "date_start": "2026-12-11",
-    "date_end": "2026-12-17",
-    "place": "Varios escenarios de Bogotá",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/programacion-navidad-parques-villa-aranjuez-y-alcala-usaquen-bogota_0.png"
   },
   {
     "id": "1dbe6fd3795bac79",
@@ -269,7 +166,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/programacion-de-navidad-2026-en-la-plaza-de-bolivar-de-bogota.jpg"
   },
   {
     "id": "9a066c4a44e4f31d",
@@ -285,7 +183,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/planes-gratis-para-navidad-en-bogota-programacion-teatro-el-parque.png"
   },
   {
     "id": "8067a7f2c2ecdb95",
@@ -301,7 +200,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/programacion-de-navidad-2026-en-barrios-de-bogota-hasta-diciembre-23.png"
   },
   {
     "id": "94bdc29c60f67318",
@@ -317,7 +217,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/programacion-de-navidad-2026-en-la-plaza-cultural-la-santama-de-bogota.png"
   },
   {
     "id": "e901f2dce30d5519",
@@ -333,7 +234,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/recomendaciones-para-asistir-a-los-eventos-gratuitos-de-navidad-2026%20%281%29.png"
   },
   {
     "id": "b4411d2bf67c0896",
@@ -349,7 +251,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-bogota-actividades-biblored-15-al-19-diciembre-2026%20%281%29.png"
   },
   {
     "id": "ed6a480c638d56c0",
@@ -365,7 +268,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/show-inmersivo-sonoro-metalheads-planetario-de-bogota-diciembre-2026%20%281%29.png"
   },
   {
     "id": "69498c6ebbeb03c1",
@@ -381,7 +285,25 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-en-bogota-con-taller-de-origami-en-el-planetario%20%281%29.png"
+  },
+  {
+    "id": "3415c4dd315c9531",
+    "source": "bogota_agenda_cultural",
+    "origin": "tracked",
+    "title": "Fotografía documental une a Bogotá con el universo en la Cinemateca",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-en-bogota-exposicion-en-la-calle-museo-cinemateca-2026",
+    "category": null,
+    "date_start": "2026-12-16",
+    "date_end": "2027-02-28",
+    "place": "Cinemateca de Bogotá",
+    "is_free": 1,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-bogota-exposicion-en-la-calle-museo-cinemateca-2026%20%281%29.png"
   },
   {
     "id": "3a4d37cb18b66b2d",
@@ -397,7 +319,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/conciertos-navidad-filarmonica-de-bogota-16-al-19-de-diciembre-2026%20%281%29.png"
   },
   {
     "id": "2576a54f23098cd4",
@@ -413,71 +336,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "d74fb6e949ff01a7",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Conoce la biblioteca de Eduardo Caballero Calderón a través del cine en la Cinemateca",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-cinemateca-bogota-conversatorio-blacksmith-17-diciembre-2026",
-    "category": "Cine",
-    "date_start": "2026-12-17",
-    "date_end": "2026-12-17",
-    "place": "Cinemateca de Bogotá",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "5fcde836d0746e1c",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Disfruta este 17 de diciembre en Bogotá conciertos navideños, talleres de faroles y novenas con Navidad es Cultura 2026",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-17-de-diciembre",
-    "category": null,
-    "date_start": "2026-12-17",
-    "date_end": "2026-12-17",
-    "place": "Varios escenarios",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "249b205de251b486",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "El CEFE Chapinero proyectará gratis ‘La única opción’, del director Park Chan-wook",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/cinemateca-de-bogota-presenta-la-unica-opcion-gratis-en-cefe-chapinero",
-    "category": null,
-    "date_start": "2026-12-17",
-    "date_end": "2026-12-17",
-    "place": "Centro Felicidad Chapinero",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "0b34d97efccfd394",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "La Cinemateca de Bogotá celebra la imaginación colectiva este 17 de diciembre",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-bogota-exposicion-sintonias-de-lo-politico-17-diciembre",
-    "category": "Cine",
-    "date_start": "2026-12-17",
-    "date_end": "2026-12-17",
-    "place": "Cinemateca de Bogotá Centro",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/programacion-de-navidad-es-cultura-2026-en-parque-el-tunal-de-bogota.png"
   },
   {
     "id": "cf8a76605557ba44",
@@ -493,23 +353,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
-  },
-  {
-    "id": "9db6f59691efb4da",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "¿Quieres aprender a bailar salsa y bachata? Idartes te invita a clases gratis en CEFE Chapinero de Bogotá",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/clase-gratis-de-salsa-y-bachata-en-cefe-chapinero-bogota-diciembre-17",
-    "category": null,
-    "date_start": "2026-12-17",
-    "date_end": "2026-12-17",
-    "place": "Centro Felicidad Chapinero",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/show-inmersivo-pico-tropico-en-planetario-de-bogota-diciembre-2026%20%281%29.png"
   },
   {
     "id": "dfd4626f5b657064",
@@ -525,7 +370,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-tarde-navidena-en-cefe-chapinero-bogota-diciembre-18.png"
   },
   {
     "id": "12a3184107f26d46",
@@ -541,7 +387,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-18-diciembre-2026%20%281%29.png"
   },
   {
     "id": "df80389735a7c053",
@@ -557,7 +404,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/plan-gratis-bogota-entrenamiento-funcional-cefe-chapinero-diciembre-18.png"
   },
   {
     "id": "7da988c31a642534",
@@ -573,7 +421,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-egipto-bogota-concierto-navidad-2026-coro-voces-de-luz.png"
   },
   {
     "id": "912021170a309dbc",
@@ -589,7 +438,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-navidad-gratis-bogota-programacion-escenarios-moviles-diciembre.png"
   },
   {
     "id": "97c34d95e967a8ba",
@@ -605,7 +455,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-18-de-diciembre%20%281%29.png"
   },
   {
     "id": "0c9772f29daf7e94",
@@ -621,7 +472,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/taller-autocuidado-planes-gratis-bogota-casona-danza-19-de-diciembre.png"
   },
   {
     "id": "53a0804f9a486d85",
@@ -637,7 +489,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-en-bronx-distrito-creativo-bogota-diciembre-19%20%281%29.png"
   },
   {
     "id": "e61960f93c10d04b",
@@ -653,7 +506,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-rafael-uribe-concierto-musica-coral-navidena-diciembre19.png"
   },
   {
     "id": "44e92d4eaa131c3f",
@@ -669,7 +523,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-ciudad-bolivar-obra-burrito-sabanero-en-la-pilona-10.png"
   },
   {
     "id": "eb17d9d8b81c8a72",
@@ -685,7 +540,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-19-diciembre-2026%20%281%29.png"
   },
   {
     "id": "38aa55e5cf8cd578",
@@ -701,7 +557,25 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-planetario-de-bogota-travesia-entre-las-estrellas-en-diciembre%20%281%29.png"
+  },
+  {
+    "id": "45f319ca9d7fc838",
+    "source": "bogota_agenda_cultural",
+    "origin": "tracked",
+    "title": "No te pierdas la programación de 'Navidad es Cultura 2026' para este sábado 19 de diciembre en Bogotá",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-18-de-diciembre",
+    "category": null,
+    "date_start": "2026-12-19",
+    "date_end": "2026-12-19",
+    "place": "Varios escenarios",
+    "is_free": 1,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-18-de-diciembr%20%281%29.png"
   },
   {
     "id": "c297e6049e524180",
@@ -717,7 +591,25 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-bogota-solsticio-de-invierno-19-diciembre-en-parque-usme%20%281%29.png"
+  },
+  {
+    "id": "0ff736d18dcbd58f",
+    "source": "bogota_agenda_cultural",
+    "origin": "tracked",
+    "title": "Ven y vive 'La gran fábrica de la Navidad' en el CEFE Chapinero: teatro, música y juego en familia",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-en-bogota-cefe-chapinero-obra-teatro-diciembre19",
+    "category": "Teatro",
+    "date_start": "2026-12-19",
+    "date_end": "2026-12-19",
+    "place": "Centro Felicidad Chapinero",
+    "is_free": 1,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-en-bogota-cefe-chapinero-obra-teatro-diciembre19.png"
   },
   {
     "id": "aa1f556171feb39c",
@@ -733,7 +625,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/bogota-presenta-de-espana-vengo-con-danzas-de-tradicion-espanola.png"
   },
   {
     "id": "7804dcd71d998305",
@@ -749,7 +642,42 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-bogota-tortazo-navideno-en-la-media-torta-diciembre-20.png"
+  },
+  {
+    "id": "1855b947c2514a10",
+    "source": "bogota_agenda_cultural",
+    "origin": "tracked",
+    "title": "Hilos Mágicos llega en diciembre con 'El Retablo de Navidad' a Teatro El Parque",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-20-diciembre-2026",
+    "category": "Teatro",
+    "date_start": "2026-12-20",
+    "date_end": "2026-12-20",
+    "place": "Teatro El Parque,",
+    "is_free": 0,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-20-diciembre-2026%20%281%29.png"
+  },
+  {
+    "id": "12440197400a621c",
+    "source": "bogota_agenda_cultural",
+    "origin": "tracked",
+    "title": "Descubre como el sol puede convertirse en un reloj en el Planetario de Bogotá",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-planetario-de-bogota-taller-reloj-de-sol-desde-21-diciembre",
+    "category": null,
+    "date_start": "2026-12-21",
+    "date_end": "2027-01-14",
+    "place": "Planetario de Bogotá",
+    "is_free": 0,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-en-planetario-de-bogota-taller-reloj-de-sol-desde-21-diciembre%20%281%29.png"
   },
   {
     "id": "19808e13dcd46331",
@@ -765,7 +693,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/planes-bogota-concierto-mago-de-oz-movistar-arena-febrero-26-2027-%20%281%29.png"
   },
   {
     "id": "59e16d19b26644e6",
@@ -781,7 +710,8 @@ window.EVENTOS = [
     "time_start": null,
     "description": null,
     "organizer": null,
-    "organizer_kind": null
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/planes-bogota-festival-estereo-picnic-2027-conoce-artistas-y-boleteria%20%281%29.png"
   }
 ];
-window.EVENTOS_ACTUALIZADO = "2026-12-17";
+window.EVENTOS_ACTUALIZADO = "2026-12-18";

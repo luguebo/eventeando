@@ -170,6 +170,10 @@
   .stub .now { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
 
   .body { display: flex; flex-direction: column; gap: .4rem; padding: .95rem 1rem .95rem 1.1rem; min-width: 0; }
+  .photo {
+    display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    border-radius: 9px; background: var(--line); margin-bottom: .15rem;
+  }
   .when { margin: 0; font-size: .875rem; font-weight: 600; color: var(--muted); }
   .title { margin: 0; font-size: 1.1rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: pretty; }
   .title a { text-decoration: none; }
@@ -247,7 +251,7 @@
   <noscript><p>Esta página necesita JavaScript para mostrar los eventos.</p></noscript>
 
   <footer class="foot">
-    <p>Eventeando es un piloto sin fines comerciales. Los eventos vienen de la <a href="https://bogota.gov.co/que-hacer/agenda-cultural" target="_blank" rel="noopener noreferrer">Agenda Cultural de Bogotá</a>, que enlaza a su página original en bogota.gov.co<span>, y de organizadores que los publican aquí</span>.<span> <a href="publicar.html">¿Organizas un evento? Publícalo gratis.</a></span></p>
+    <p>Eventeando es un piloto sin fines comerciales. Los eventos vienen de la <a href="https://bogota.gov.co/que-hacer/agenda-cultural" target="_blank" rel="noopener noreferrer">Agenda Cultural de Bogotá</a>, que enlaza a su página original en bogota.gov.co, de donde también vienen las fotos<span>, y de organizadores que los publican aquí</span>.<span> <a href="publicar.html">¿Organizas un evento? Publícalo gratis.</a></span></p>
     <p id="updated"></p>
   </footer>
 </div>
@@ -292,7 +296,7 @@
       if (end > addDays(start, 400)) end = start;
       return { title: e.title, url: e.url, category: e.category || "", place: e.place || "",
                free: e.is_free, start: start, end: end < start ? start : end,
-               time: e.time_start || "", desc: e.description || "", organizer: e.organizer || "",
+               time: e.time_start || "", desc: e.description || "", organizer: e.organizer || "", image: e.image || "",
                submitted: e.origin === "submitted" };
     }).filter(Boolean).filter(function (e) { return e.end >= today; });
   }
@@ -340,6 +344,13 @@
     catch (err) { return null; }
   }
 
+  // Solo se muestran fotos por https; si la dirección no es válida, la boleta va sin foto.
+  function photoUrl(u) {
+    if (!u) return null;
+    try { var x = new URL(u); return x.protocol === "https:" ? x.href : null; }
+    catch (err) { return null; }
+  }
+
   function clock(t) {
     var m = /^(\d{2}):(\d{2})$/.exec(t || "");
     if (!m) return "";
@@ -374,6 +385,14 @@
     var li = el("li", "ticket");
     li.appendChild(stub(e));
     var body = el("div", "body");
+    var photo = photoUrl(e.image);
+    if (photo) {
+      var img = el("img", "photo");
+      img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+      img.onerror = function () { img.remove(); };   // si la foto no carga, la boleta queda como antes
+      img.src = photo;
+      body.appendChild(img);
+    }
     body.appendChild(el("p", "when", whenText(e)));
     var h = el("h3", "title");
     var href = safeUrl(e.url);
