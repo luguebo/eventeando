@@ -257,6 +257,7 @@
 </div>
 
 <script src="events.js"></script>
+<script src="organizadores.js"></script>
 <script>
 (function () {
   "use strict";
@@ -302,7 +303,7 @@
   }
 
   function load() {
-    if (Array.isArray(window.EVENTOS)) return Promise.resolve(window.EVENTOS);
+    if (Array.isArray(window.EVENTOS)) return Promise.resolve(window.EVENTOS.concat(Array.isArray(window.ORGANIZADORES) ? window.ORGANIZADORES : []));
     return fetch("events.json").then(function (r) { return r.json(); });
   }
 
