@@ -174,6 +174,7 @@
     display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
     border-radius: 9px; background: var(--line); margin-bottom: .15rem;
   }
+  .row[hidden] { display: none; }
   .when { margin: 0; font-size: .875rem; font-weight: 600; color: var(--muted); }
   .title { margin: 0; font-size: 1.1rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: pretty; }
   .title a { text-decoration: none; }
@@ -223,7 +224,7 @@
   <header class="top">
     <a class="brand" href="index.html" aria-label="Eventeando, inicio"><picture><source media="(prefers-color-scheme: dark)" srcset="logo-oscuro.png"><img src="logo.png" alt="Eventeando" width="231" height="60"></picture></a>
     <div class="top-right">
-      <span class="pilot">Piloto en Bogotá</span>
+      <span class="pilot" id="pilot">Piloto en Bogotá</span>
       <a class="cta" href="publicar.html">Publica tu evento</a>
     </div>
   </header>
@@ -237,6 +238,9 @@
     <div class="search">
       <label class="sr-only" for="q">Buscar eventos</label>
       <input id="q" type="search" placeholder="Busca por nombre, lugar o tipo de plan" autocomplete="off">
+    </div>
+    <div class="row" id="row-city" hidden>
+      <div class="seg" id="seg-city" role="group" aria-label="Ciudad"></div>
     </div>
     <div class="row">
       <div class="seg" id="seg-when" role="group" aria-label="Cuándo"></div>
@@ -281,7 +285,7 @@
   var plain = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
 
   /* ---------- Estado ---------- */
-  var state = { q: "", when: "semana", price: "todos", cat: "todas" };
+  var state = { q: "", city: "Bogotá", when: "semana", price: "todos", cat: "todas" };
   var events = [];
   var today = iso(new Date());
 
@@ -298,7 +302,7 @@
       return { title: e.title, url: e.url, category: e.category || "", place: e.place || "",
                free: e.is_free, start: start, end: end < start ? start : end,
                time: e.time_start || "", desc: e.description || "", organizer: e.organizer || "", image: e.image || "",
-               submitted: e.origin === "submitted" };
+               submitted: e.origin === "submitted", city: e.city || "Bogotá" };
     }).filter(Boolean).filter(function (e) { return e.end >= today; });
   }
 
@@ -311,6 +315,7 @@
   function effective(e) { return e.start > today ? e.start : today; }
 
   function matches(e) {
+    if (e.city !== state.city) return false;
     if (state.when === "hoy" && !(e.start <= today && e.end >= today)) return false;
     if (state.when === "semana" && !(e.start <= addDays(today, 6) && e.end >= today)) return false;
     if (state.when === "mes" && !(e.start <= endOfMonth(today) && e.end >= today)) return false;
@@ -350,6 +355,11 @@
     if (!u) return null;
     try { var x = new URL(u); return x.protocol === "https:" ? x.href : null; }
     catch (err) { return null; }
+  }
+
+  // Nombre del sitio de origen ("bogota.gov.co", "carnavaldepasto.org") para el enlace al pie de la boleta.
+  function sourceHost(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ""); } catch (err) { return "la fuente"; }
   }
 
   function clock(t) {
@@ -413,7 +423,7 @@
     if (e.free === 0) tags.appendChild(el("span", "tag", "De pago"));
     if (e.category) tags.appendChild(el("span", "tag", e.category));
     if (tags.childNodes.length) body.appendChild(tags);
-    body.appendChild(el("p", "src", e.submitted ? "Publicado por " + e.organizer : "Ver en bogota.gov.co"));
+    body.appendChild(el("p", "src", e.submitted ? "Publicado por " + e.organizer : "Ver en " + sourceHost(e.url)));
     li.appendChild(body);
     return li;
   }
@@ -430,7 +440,10 @@
 
   function categories() {
     var counts = {}, otros = 0;
-    events.forEach(function (e) { if (e.category) counts[e.category] = (counts[e.category] || 0) + 1; else otros++; });
+    events.forEach(function (e) {
+      if (e.city !== state.city) return;
+      if (e.category) counts[e.category] = (counts[e.category] || 0) + 1; else otros++;
+    });
     var list = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, "es"); })
       .map(function (c) { return [c, c]; });
     list.unshift(["todas", "Todos los tipos"]);
@@ -438,18 +451,35 @@
     return list;
   }
 
+  // Ciudades con eventos, Bogotá primero y luego por cantidad.
+  function cities() {
+    var counts = {};
+    events.forEach(function (e) { counts[e.city] = (counts[e.city] || 0) + 1; });
+    return Object.keys(counts).sort(function (a, b) {
+      if (a === "Bogotá") return -1;
+      if (b === "Bogotá") return 1;
+      return counts[b] - counts[a] || a.localeCompare(b, "es");
+    });
+  }
+
   /* ---------- Render ---------- */
   function renderHero() {
-    var n = events.filter(function (e) { return e.start <= today && e.end >= today; }).length;
-    var title = n === 0 ? "Hoy no hay planes registrados en Bogotá."
-              : n === 1 ? "Hoy hay 1 plan en Bogotá."
-              : "Hoy hay " + n + " planes en Bogotá.";
+    var n = events.filter(function (e) { return e.city === state.city && e.start <= today && e.end >= today; }).length;
+    var upcoming = events.filter(function (e) { return e.city === state.city && e.start > today; }).length;
+    var title = n === 0 ? (upcoming ? "Hoy no hay planes en " + state.city + ", pero vienen " + upcoming + "." : "Hoy no hay planes registrados en " + state.city + ".")
+              : n === 1 ? "Hoy hay 1 plan en " + state.city + "."
+              : "Hoy hay " + n + " planes en " + state.city + ".";
     document.getElementById("hero-title").textContent = title;
     document.getElementById("hero-sub").textContent = cap(withDow(today));
     document.getElementById("hero-btn").hidden = n === 0;
   }
 
   function render() {
+    var cs = cities();
+    document.getElementById("row-city").hidden = cs.length < 2;
+    pills(document.getElementById("seg-city"), cs.map(function (c) { return [c, c]; }), "city");
+    document.getElementById("pilot").textContent = "Piloto en " + (cs.length > 1 ? cs.slice(0, -1).join(", ") + " y " + cs[cs.length - 1] : (cs[0] || "Bogotá"));
+    renderHero();
     pills(document.getElementById("seg-when"), WHEN, "when");
     pills(document.getElementById("seg-price"), PRICE, "price");
     pills(document.getElementById("chips"), categories(), "cat");
@@ -475,10 +505,20 @@
   /* ---------- Eventos de la página ---------- */
   document.addEventListener("click", function (ev) {
     var pill = ev.target.closest(".pill");
-    if (pill) { state[pill.dataset.key] = pill.dataset.value; render(); return; }
+    if (pill) {
+      var key = pill.dataset.key;
+      state[key] = pill.dataset.value;
+      if (key === "city") {
+        state.cat = "todas";
+        // Si en la ciudad elegida no hay nada en el periodo actual, se muestra todo lo que viene.
+        if (!events.some(matches)) state.when = "todo";
+      }
+      render();
+      return;
+    }
     if (ev.target.id === "hero-btn") { state.when = "hoy"; render(); document.getElementById("count").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     if (ev.target.id === "reset") {
-      state = { q: "", when: "todo", price: "todos", cat: "todas" };
+      state = { q: "", city: state.city, when: "todo", price: "todos", cat: "todas" };
       document.getElementById("q").value = "";
       render();
     }
@@ -491,7 +531,6 @@
   /* ---------- Arranque ---------- */
   load().then(function (raw) {
     events = normalize(raw);
-    renderHero();
     render();
     var up = window.EVENTOS_ACTUALIZADO;
     document.getElementById("updated").textContent = up ? "Datos actualizados el " + long(up) + " de " + up.slice(0, 4) + "." : "";
