@@ -357,72 +357,21 @@ window.EVENTOS = [
     "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/show-inmersivo-pico-tropico-en-planetario-de-bogota-diciembre-2026%20%281%29.png"
   },
   {
-    "id": "dfd4626f5b657064",
+    "id": "a1e7cfb8ce4de96c",
     "source": "bogota_agenda_cultural",
     "origin": "tracked",
-    "title": "Disfruta tarde navideña en el CEFE Chapinero y recibe recomedaciones de la OIM para prevenir engaños de fin de año",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-tarde-navidena-en-cefe-chapinero-bogota-diciembre-18",
+    "title": "El Parque El Tunal se convierte en escenario de '¿Qué le pasó a la Navidad?' Asiste: 17 al 23 de diciembre",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-sur-de-bogota-en-navidad-obra-teatro-parque-el-tunal",
     "category": null,
     "date_start": "2026-12-18",
-    "date_end": "2026-12-18",
-    "place": "Centro Felicidad Chapinero",
+    "date_end": "2026-12-23",
+    "place": "Parque El Tunal",
     "is_free": 1,
     "time_start": null,
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-tarde-navidena-en-cefe-chapinero-bogota-diciembre-18.png"
-  },
-  {
-    "id": "12a3184107f26d46",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Diviértete con historias de una cigarra en Navidad 2026 en Teatro El Parque",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-18-diciembre-2026",
-    "category": "Teatro",
-    "date_start": "2026-12-18",
-    "date_end": "2026-12-18",
-    "place": "Teatro El Parque",
-    "is_free": 0,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-18-diciembre-2026%20%281%29.png"
-  },
-  {
-    "id": "df80389735a7c053",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Este 17 de diciembre vive una masterclass gratis de 'Entrenamiento Funcional' en CEFE Chapinero de Bogotá",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/plan-gratis-bogota-entrenamiento-funcional-cefe-chapinero-diciembre18",
-    "category": "Deportes",
-    "date_start": "2026-12-18",
-    "date_end": "2026-12-18",
-    "place": "Centro de Felicidad CEFE Chapi",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/plan-gratis-bogota-entrenamiento-funcional-cefe-chapinero-diciembre-18.png"
-  },
-  {
-    "id": "7da988c31a642534",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Idartes lleva la música navideña a La Candelaria con el Coro Voces de Luz. Asiste: diciembre 18",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-egipto-bogota-concierto-navidad-2026-coro-voces-de-luz",
-    "category": "Conciertos",
-    "date_start": "2026-12-18",
-    "date_end": "2026-12-18",
-    "place": "Salón Comunal Egipto",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-egipto-bogota-concierto-navidad-2026-coro-voces-de-luz.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-sur-de-bogota-en-navidad-obra-teatro-parque-el-tunal_0.png"
   },
   {
     "id": "912021170a309dbc",
@@ -442,21 +391,38 @@ window.EVENTOS = [
     "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-navidad-gratis-bogota-programacion-escenarios-moviles-diciembre.png"
   },
   {
-    "id": "97c34d95e967a8ba",
+    "id": "946176fdcc1bcfc0",
     "source": "bogota_agenda_cultural",
     "origin": "tracked",
-    "title": "Prográmate con Imaginaria en la Plaza de Bolívar y otros planes de Navidad es Cultura este 18 de diciembre en Bogotá",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-18-de-diciembre",
+    "title": "Navidad es Cultura 2026, conciertos, exposiciones y más en los IMPERDIBLES",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-y-eventos-imperdibles-en-bogota-del-18-al-31-de-diciembre-2026",
     "category": null,
     "date_start": "2026-12-18",
-    "date_end": "2026-12-18",
-    "place": "Varios escenarios",
+    "date_end": "2026-12-31",
+    "place": "Varios escenarios de Bogotá",
     "is_free": 1,
     "time_start": null,
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/actividades-gratis-de-navidad-es-cultura-en-bogota-el-18-de-diciembre%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-y-eventos-imperdibles-en-bogota-del-18-al-31-de-diciembre-2026%20%282%29.png"
+  },
+  {
+    "id": "e885afcf76f20957",
+    "source": "bogota_agenda_cultural",
+    "origin": "tracked",
+    "title": "¡Nueva exposición! 'La casa de la vida' de BibloRed durante diciembre 2026",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-en-bogota-exposicion-la-casa-de-la-vida-biblored-en-diciembre",
+    "category": null,
+    "date_start": "2026-12-18",
+    "date_end": "2026-12-31",
+    "place": "Biblioteca Pública Julio Mario",
+    "is_free": 1,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-en-bogota-exposicion-%27la-casa-de-la-vida%27-biblored-en-diciembre%20%281%29.png"
   },
   {
     "id": "0c9772f29daf7e94",
@@ -714,4 +680,4 @@ window.EVENTOS = [
     "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/planes-bogota-festival-estereo-picnic-2027-conoce-artistas-y-boleteria%20%281%29.png"
   }
 ];
-window.EVENTOS_ACTUALIZADO = "2026-12-18";
+window.EVENTOS_ACTUALIZADO = "2026-12-19";
