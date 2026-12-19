@@ -285,7 +285,7 @@
   var plain = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
 
   /* ---------- Estado ---------- */
-  var state = { q: "", city: "Bogotá", when: "semana", price: "todos", cat: "todas" };
+  var state = { q: "", city: "todas", when: "semana", price: "todos", cat: "todas" };
   var events = [];
   var today = iso(new Date());
 
@@ -315,7 +315,7 @@
   function effective(e) { return e.start > today ? e.start : today; }
 
   function matches(e) {
-    if (e.city !== state.city) return false;
+    if (state.city !== "todas" && e.city !== state.city) return false;
     if (state.when === "hoy" && !(e.start <= today && e.end >= today)) return false;
     if (state.when === "semana" && !(e.start <= addDays(today, 6) && e.end >= today)) return false;
     if (state.when === "mes" && !(e.start <= endOfMonth(today) && e.end >= today)) return false;
@@ -421,6 +421,7 @@
     var tags = el("div", "tags");
     if (e.free === 1) tags.appendChild(el("span", "tag free", "Gratis"));
     if (e.free === 0) tags.appendChild(el("span", "tag", "De pago"));
+    if (state.city === "todas") tags.appendChild(el("span", "tag", e.city));
     if (e.category) tags.appendChild(el("span", "tag", e.category));
     if (tags.childNodes.length) body.appendChild(tags);
     body.appendChild(el("p", "src", e.submitted ? "Publicado por " + e.organizer : "Ver en " + sourceHost(e.url)));
@@ -441,7 +442,7 @@
   function categories() {
     var counts = {}, otros = 0;
     events.forEach(function (e) {
-      if (e.city !== state.city) return;
+      if (state.city !== "todas" && e.city !== state.city) return;
       if (e.category) counts[e.category] = (counts[e.category] || 0) + 1; else otros++;
     });
     var list = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, "es"); })
@@ -464,11 +465,14 @@
 
   /* ---------- Render ---------- */
   function renderHero() {
-    var n = events.filter(function (e) { return e.city === state.city && e.start <= today && e.end >= today; }).length;
-    var upcoming = events.filter(function (e) { return e.city === state.city && e.start > today; }).length;
-    var title = n === 0 ? (upcoming ? "Hoy no hay planes en " + state.city + ", pero vienen " + upcoming + "." : "Hoy no hay planes registrados en " + state.city + ".")
-              : n === 1 ? "Hoy hay 1 plan en " + state.city + "."
-              : "Hoy hay " + n + " planes en " + state.city + ".";
+    var all = state.city === "todas";
+    var inCity = function (e) { return all || e.city === state.city; };
+    var n = events.filter(function (e) { return inCity(e) && e.start <= today && e.end >= today; }).length;
+    var upcoming = events.filter(function (e) { return inCity(e) && e.start > today; }).length;
+    var en = all ? "" : " en " + state.city;
+    var title = n === 0 ? (upcoming ? "Hoy no hay planes" + en + ", pero vienen " + upcoming + "." : "Hoy no hay planes registrados" + en + ".")
+              : n === 1 ? "Hoy hay 1 plan" + (all ? " en Colombia." : en + ".")
+              : "Hoy hay " + n + " planes" + (all ? " en Colombia." : en + ".");
     document.getElementById("hero-title").textContent = title;
     document.getElementById("hero-sub").textContent = cap(withDow(today));
     document.getElementById("hero-btn").hidden = n === 0;
@@ -477,7 +481,7 @@
   function render() {
     var cs = cities();
     document.getElementById("row-city").hidden = cs.length < 2;
-    pills(document.getElementById("seg-city"), cs.map(function (c) { return [c, c]; }), "city");
+    pills(document.getElementById("seg-city"), [["todas", "Todas"]].concat(cs.map(function (c) { return [c, c]; })), "city");
     document.getElementById("pilot").textContent = "Piloto en " + (cs.length > 1 ? cs.slice(0, -1).join(", ") + " y " + cs[cs.length - 1] : (cs[0] || "Bogotá"));
     renderHero();
     pills(document.getElementById("seg-when"), WHEN, "when");
@@ -531,6 +535,7 @@
   /* ---------- Arranque ---------- */
   load().then(function (raw) {
     events = normalize(raw);
+    if (!events.some(matches)) state.when = "todo";
     render();
     var up = window.EVENTOS_ACTUALIZADO;
     document.getElementById("updated").textContent = up ? "Datos actualizados el " + long(up) + " de " + up.slice(0, 4) + "." : "";
