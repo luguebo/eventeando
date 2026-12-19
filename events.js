@@ -14,7 +14,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-09/planes-gratis-en-bogota-exposicion-en-la-galeria-de-la-cinemateca-2026%20%282%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-09/planes-gratis-en-bogota-exposicion-en-la-galeria-de-la-cinemateca-2026%20%282%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "782df51bcafafaa0",
@@ -31,7 +32,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/personajes-de-pombo-llegan-al-centro-de-bogota-este-16-octubre-2026%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/personajes-de-pombo-llegan-al-centro-de-bogota-este-16-octubre-2026%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "790c7fb32bda01cf",
@@ -48,7 +50,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-bogota-biblovacaciones-del-1-al-20-de-noviembre-2026.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-bogota-biblovacaciones-del-1-al-20-de-noviembre-2026.png",
+    "city": "Bogotá"
   },
   {
     "id": "8ab9c14840a13d66",
@@ -65,7 +68,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-es-cultura-programacion-idartes-diciembre-2026.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-es-cultura-programacion-idartes-diciembre-2026.png",
+    "city": "Bogotá"
   },
   {
     "id": "de4c566bda9b88cc",
@@ -82,7 +86,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/bogota-ilumina-usaquen-con-cartas%2C-buzones-y-regalos-en-ruta-navidena.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/bogota-ilumina-usaquen-con-cartas%2C-buzones-y-regalos-en-ruta-navidena.png",
+    "city": "Bogotá"
   },
   {
     "id": "ef346bd020fe5fc5",
@@ -99,7 +104,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/planes-gratis-musica-coral-navidena-bogota-9-al-19-de-diciembre-2026.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/planes-gratis-musica-coral-navidena-bogota-9-al-19-de-diciembre-2026.png",
+    "city": "Bogotá"
   },
   {
     "id": "c074cde0abeef60e",
@@ -116,7 +122,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-bogota-retrospectiva-cinematografica-pedro-almodovar-cinemateca.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-bogota-retrospectiva-cinematografica-pedro-almodovar-cinemateca.png",
+    "city": "Bogotá"
   },
   {
     "id": "b55434d6ca9ca309",
@@ -133,7 +140,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/navidad-es-cultura-2026-con-arte%2C-memoria-y-mas-en-el-centro-de-bogota%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/navidad-es-cultura-2026-con-arte%2C-memoria-y-mas-en-el-centro-de-bogota%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "3ab1386719db7292",
@@ -150,7 +158,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/programacion-navidad-parques-villa-aranjuez-y-alcala-usaquen-bogota_0.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/programacion-navidad-parques-villa-aranjuez-y-alcala-usaquen-bogota_0.png",
+    "city": "Bogotá"
   },
   {
     "id": "1dbe6fd3795bac79",
@@ -167,7 +176,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/programacion-de-navidad-2026-en-la-plaza-de-bolivar-de-bogota.jpg"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/programacion-de-navidad-2026-en-la-plaza-de-bolivar-de-bogota.jpg",
+    "city": "Bogotá"
   },
   {
     "id": "9a066c4a44e4f31d",
@@ -184,7 +194,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/planes-gratis-para-navidad-en-bogota-programacion-teatro-el-parque.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/planes-gratis-para-navidad-en-bogota-programacion-teatro-el-parque.png",
+    "city": "Bogotá"
   },
   {
     "id": "8067a7f2c2ecdb95",
@@ -201,7 +212,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/programacion-de-navidad-2026-en-barrios-de-bogota-hasta-diciembre-23.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/programacion-de-navidad-2026-en-barrios-de-bogota-hasta-diciembre-23.png",
+    "city": "Bogotá"
   },
   {
     "id": "94bdc29c60f67318",
@@ -218,7 +230,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/programacion-de-navidad-2026-en-la-plaza-cultural-la-santama-de-bogota.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/programacion-de-navidad-2026-en-la-plaza-cultural-la-santama-de-bogota.png",
+    "city": "Bogotá"
   },
   {
     "id": "e901f2dce30d5519",
@@ -235,7 +248,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/recomendaciones-para-asistir-a-los-eventos-gratuitos-de-navidad-2026%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/recomendaciones-para-asistir-a-los-eventos-gratuitos-de-navidad-2026%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "b4411d2bf67c0896",
@@ -252,7 +266,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-bogota-actividades-biblored-15-al-19-diciembre-2026%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-bogota-actividades-biblored-15-al-19-diciembre-2026%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "ed6a480c638d56c0",
@@ -269,7 +284,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/show-inmersivo-sonoro-metalheads-planetario-de-bogota-diciembre-2026%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/show-inmersivo-sonoro-metalheads-planetario-de-bogota-diciembre-2026%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "69498c6ebbeb03c1",
@@ -286,7 +302,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-en-bogota-con-taller-de-origami-en-el-planetario%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-en-bogota-con-taller-de-origami-en-el-planetario%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "3415c4dd315c9531",
@@ -303,7 +320,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-bogota-exposicion-en-la-calle-museo-cinemateca-2026%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-bogota-exposicion-en-la-calle-museo-cinemateca-2026%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "3a4d37cb18b66b2d",
@@ -320,7 +338,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/conciertos-navidad-filarmonica-de-bogota-16-al-19-de-diciembre-2026%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/conciertos-navidad-filarmonica-de-bogota-16-al-19-de-diciembre-2026%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "2576a54f23098cd4",
@@ -337,7 +356,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/programacion-de-navidad-es-cultura-2026-en-parque-el-tunal-de-bogota.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-11/programacion-de-navidad-es-cultura-2026-en-parque-el-tunal-de-bogota.png",
+    "city": "Bogotá"
   },
   {
     "id": "cf8a76605557ba44",
@@ -354,7 +374,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/show-inmersivo-pico-tropico-en-planetario-de-bogota-diciembre-2026%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/show-inmersivo-pico-tropico-en-planetario-de-bogota-diciembre-2026%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "a1e7cfb8ce4de96c",
@@ -371,7 +392,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-sur-de-bogota-en-navidad-obra-teatro-parque-el-tunal_0.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-sur-de-bogota-en-navidad-obra-teatro-parque-el-tunal_0.png",
+    "city": "Bogotá"
   },
   {
     "id": "912021170a309dbc",
@@ -388,7 +410,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-navidad-gratis-bogota-programacion-escenarios-moviles-diciembre.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-navidad-gratis-bogota-programacion-escenarios-moviles-diciembre.png",
+    "city": "Bogotá"
   },
   {
     "id": "946176fdcc1bcfc0",
@@ -405,7 +428,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-y-eventos-imperdibles-en-bogota-del-18-al-31-de-diciembre-2026%20%282%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-y-eventos-imperdibles-en-bogota-del-18-al-31-de-diciembre-2026%20%282%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "e885afcf76f20957",
@@ -422,7 +446,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-en-bogota-exposicion-%27la-casa-de-la-vida%27-biblored-en-diciembre%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-en-bogota-exposicion-%27la-casa-de-la-vida%27-biblored-en-diciembre%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "0c9772f29daf7e94",
@@ -439,7 +464,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/taller-autocuidado-planes-gratis-bogota-casona-danza-19-de-diciembre.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/taller-autocuidado-planes-gratis-bogota-casona-danza-19-de-diciembre.png",
+    "city": "Bogotá"
   },
   {
     "id": "53a0804f9a486d85",
@@ -456,7 +482,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-en-bronx-distrito-creativo-bogota-diciembre-19%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-en-bronx-distrito-creativo-bogota-diciembre-19%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "e61960f93c10d04b",
@@ -473,7 +500,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-rafael-uribe-concierto-musica-coral-navidena-diciembre19.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-rafael-uribe-concierto-musica-coral-navidena-diciembre19.png",
+    "city": "Bogotá"
   },
   {
     "id": "44e92d4eaa131c3f",
@@ -490,7 +518,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-ciudad-bolivar-obra-burrito-sabanero-en-la-pilona-10.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-en-ciudad-bolivar-obra-burrito-sabanero-en-la-pilona-10.png",
+    "city": "Bogotá"
   },
   {
     "id": "eb17d9d8b81c8a72",
@@ -507,7 +536,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-19-diciembre-2026%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-19-diciembre-2026%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "38aa55e5cf8cd578",
@@ -524,7 +554,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-planetario-de-bogota-travesia-entre-las-estrellas-en-diciembre%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-planetario-de-bogota-travesia-entre-las-estrellas-en-diciembre%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "45f319ca9d7fc838",
@@ -541,7 +572,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-18-de-diciembr%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-18-de-diciembr%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "c297e6049e524180",
@@ -558,7 +590,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-bogota-solsticio-de-invierno-19-diciembre-en-parque-usme%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-bogota-solsticio-de-invierno-19-diciembre-en-parque-usme%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "0ff736d18dcbd58f",
@@ -575,7 +608,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-en-bogota-cefe-chapinero-obra-teatro-diciembre19.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-en-bogota-cefe-chapinero-obra-teatro-diciembre19.png",
+    "city": "Bogotá"
   },
   {
     "id": "aa1f556171feb39c",
@@ -592,7 +626,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/bogota-presenta-de-espana-vengo-con-danzas-de-tradicion-espanola.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/bogota-presenta-de-espana-vengo-con-danzas-de-tradicion-espanola.png",
+    "city": "Bogotá"
   },
   {
     "id": "7804dcd71d998305",
@@ -609,7 +644,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-bogota-tortazo-navideno-en-la-media-torta-diciembre-20.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-bogota-tortazo-navideno-en-la-media-torta-diciembre-20.png",
+    "city": "Bogotá"
   },
   {
     "id": "1855b947c2514a10",
@@ -626,7 +662,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-20-diciembre-2026%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-para-ninos-con-teatro-el-parque-bogota-este-20-diciembre-2026%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "12440197400a621c",
@@ -643,7 +680,98 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-en-planetario-de-bogota-taller-reloj-de-sol-desde-21-diciembre%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-en-planetario-de-bogota-taller-reloj-de-sol-desde-21-diciembre%20%281%29.png",
+    "city": "Bogotá"
+  },
+  {
+    "id": "5f1d8cd01416ee6e",
+    "source": "pasto_carnaval",
+    "origin": "tracked",
+    "title": "Carnaval de Pasto: Carnavalito",
+    "url": "https://carnavaldepasto.org/dias/2-de-enero/",
+    "category": "Carnaval",
+    "date_start": "2027-01-02",
+    "date_end": "2027-01-02",
+    "place": "Pasto, Nariño",
+    "is_free": null,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://carnavaldepasto.org/wp-content/uploads/2024/10/2-de-enero.png",
+    "city": "Pasto"
+  },
+  {
+    "id": "f6b5f0fff4f15ebc",
+    "source": "pasto_carnaval",
+    "origin": "tracked",
+    "title": "Carnaval de Pasto: Desfile de colectivos coreográficos",
+    "url": "https://carnavaldepasto.org/dias/3-de-enero/",
+    "category": "Carnaval",
+    "date_start": "2027-01-03",
+    "date_end": "2027-01-03",
+    "place": "Pasto, Nariño",
+    "is_free": null,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://carnavaldepasto.org/wp-content/uploads/2024/10/3-de-enero.webp",
+    "city": "Pasto"
+  },
+  {
+    "id": "c6da97528c129650",
+    "source": "pasto_carnaval",
+    "origin": "tracked",
+    "title": "Carnaval de Pasto: Llegada de la Familia Castañeda",
+    "url": "https://carnavaldepasto.org/dias/4-de-enero/",
+    "category": "Carnaval",
+    "date_start": "2027-01-04",
+    "date_end": "2027-01-04",
+    "place": "Pasto, Nariño",
+    "is_free": null,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://carnavaldepasto.org/wp-content/uploads/2024/10/4-de-enero.webp",
+    "city": "Pasto"
+  },
+  {
+    "id": "eefa05a39c54745e",
+    "source": "pasto_carnaval",
+    "origin": "tracked",
+    "title": "Carnaval de Pasto: Juego de identidad (Día de Negros)",
+    "url": "https://carnavaldepasto.org/dias/5-de-enero/",
+    "category": "Carnaval",
+    "date_start": "2027-01-05",
+    "date_end": "2027-01-05",
+    "place": "Pasto, Nariño",
+    "is_free": null,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://carnavaldepasto.org/wp-content/uploads/2024/12/5-de-enero-historia.png",
+    "city": "Pasto"
+  },
+  {
+    "id": "43311d43d44192fa",
+    "source": "pasto_carnaval",
+    "origin": "tracked",
+    "title": "Carnaval de Pasto: Desfile Magno (Día de Blancos)",
+    "url": "https://carnavaldepasto.org/dias/6-de-enero/",
+    "category": "Carnaval",
+    "date_start": "2027-01-06",
+    "date_end": "2027-01-06",
+    "place": "Pasto, Nariño",
+    "is_free": null,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://carnavaldepasto.org/wp-content/uploads/2024/12/6-de-enero-historia.png",
+    "city": "Pasto"
   },
   {
     "id": "19808e13dcd46331",
@@ -660,7 +788,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/planes-bogota-concierto-mago-de-oz-movistar-arena-febrero-26-2027-%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/planes-bogota-concierto-mago-de-oz-movistar-arena-febrero-26-2027-%20%281%29.png",
+    "city": "Bogotá"
   },
   {
     "id": "59e16d19b26644e6",
@@ -677,7 +806,8 @@ window.EVENTOS = [
     "description": null,
     "organizer": null,
     "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/planes-bogota-festival-estereo-picnic-2027-conoce-artistas-y-boleteria%20%281%29.png"
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-10/planes-bogota-festival-estereo-picnic-2027-conoce-artistas-y-boleteria%20%281%29.png",
+    "city": "Bogotá"
   }
 ];
 window.EVENTOS_ACTUALIZADO = "2026-12-19";
