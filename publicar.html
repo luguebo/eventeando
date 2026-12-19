@@ -174,7 +174,8 @@
 
     <div class="field">
       <label for="organizer">Nombre de quien organiza</label>
-      <input type="text" id="organizer" name="organizer" maxlength="100" autocomplete="organization" required aria-describedby="err-organizer">
+      <span class="hint" id="hint-organizer">Este nombre se publica en el evento, como "Publicado por…".</span>
+      <input type="text" id="organizer" name="organizer" maxlength="100" autocomplete="organization" required aria-describedby="hint-organizer err-organizer">
       <p class="error" id="err-organizer" role="alert"></p>
     </div>
 
@@ -190,14 +191,14 @@
         <p class="error" id="err-contact_email" role="alert"></p>
       </div>
     </div>
-    <p class="privacy">Tu nombre y tu correo no se publican. Solo los ve el equipo de Eventeando, para escribirte si hace falta aclarar algo de este evento.</p>
+    <p class="privacy">Tu nombre de contacto y tu correo no se publican. Solo los ve el equipo de Eventeando, para escribirte si hace falta aclarar algo de este evento. Los datos del evento y el nombre de quien organiza sí se publican. <a href="privacidad.html" target="_blank" rel="noopener">Política de datos</a>.</p>
 
     <div class="hp" aria-hidden="true"><label>No llenes este campo <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
 
     <div class="field">
       <div class="consent">
         <input type="checkbox" id="consent" name="consent" aria-describedby="err-consent">
-        <label for="consent">Confirmo que puedo publicar este evento y autorizo a Eventeando a usar mi nombre y mi correo para contactarme sobre este envío.</label>
+        <label for="consent">Confirmo que puedo publicar este evento y autorizo a Eventeando a tratar mi nombre y mi correo para contactarme sobre este envío, y a guardarlos en servicios como GitHub y Cloudflare, que pueden estar fuera de Colombia. Leí la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a>.</label>
       </div>
       <p class="error" id="err-consent" role="alert"></p>
     </div>
