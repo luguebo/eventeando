@@ -378,6 +378,24 @@ window.EVENTOS = [
     "city": "Bogotá"
   },
   {
+    "id": "caea70196ed247e5",
+    "source": "bogota_agenda_cultural",
+    "origin": "tracked",
+    "title": "Concierto del ensamble 'Navidad en Cuerdas' en el CEFE Chapinero: diciembre 22",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-en-cuerdas-en-cefe-chapinero-bogota-diciembre22",
+    "category": "Conciertos",
+    "date_start": "2026-12-22",
+    "date_end": "2026-12-22",
+    "place": "Centro Felicidad Chapinero",
+    "is_free": 1,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-en-cuerdas-en-cefe-chapinero-bogota-diciembre22_0.png",
+    "city": "Bogotá"
+  },
+  {
     "id": "549effa10c508fe1",
     "source": "bogota_agenda_cultural",
     "origin": "tracked",
@@ -393,6 +411,42 @@ window.EVENTOS = [
     "organizer": null,
     "organizer_kind": null,
     "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-tradiciones-de-navidad-cefe-chapinero-bogota-diciembre22%20%281%29.png",
+    "city": "Bogotá"
+  },
+  {
+    "id": "d28cd9eb58cf4030",
+    "source": "bogota_agenda_cultural",
+    "origin": "tracked",
+    "title": "Disfruta una clase de salsa y bachata en el CEFE Chapinero de Bogotá: asiste gratis este martes 22 de diciembre",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/practica-gratis-de-salsa-y-bachata-cefe-chapinero-bogota-diciembre-22",
+    "category": null,
+    "date_start": "2026-12-22",
+    "date_end": "2026-12-22",
+    "place": "Centro Felicidad Chapinero",
+    "is_free": 1,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/practica-gratis-de-salsa-y-bachata-cefe-chapinero-bogota-diciembre-22.png",
+    "city": "Bogotá"
+  },
+  {
+    "id": "a9f705cca4771933",
+    "source": "bogota_agenda_cultural",
+    "origin": "tracked",
+    "title": "No te pierdas la programación de 'Navidad es Cultura 2026' para este martes 22 de diciembre en Bogotá",
+    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-22-de-diciembre",
+    "category": null,
+    "date_start": "2026-12-22",
+    "date_end": "2026-12-22",
+    "place": "Varios escenarios",
+    "is_free": 1,
+    "time_start": null,
+    "description": null,
+    "organizer": null,
+    "organizer_kind": null,
+    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/navidad-es-cultura-actividades-gratis-en-bogota-el-22-de-diciembre.png",
     "city": "Bogotá"
   },
   {
@@ -576,4 +630,4 @@ window.EVENTOS = [
     "city": "Bogotá"
   }
 ];
-window.EVENTOS_ACTUALIZADO = "2026-12-21";
+window.EVENTOS_ACTUALIZADO = "2026-12-22";
