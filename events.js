@@ -216,24 +216,6 @@ window.EVENTOS = [
     "city": "Bogotá"
   },
   {
-    "id": "c3ebfb8f2242b4a0",
-    "source": "bogota_agenda_cultural",
-    "origin": "tracked",
-    "title": "Visita la exposición 'Sintonías de lo político' este 24 de diciembre en la Cinemateca de Bogotá",
-    "url": "https://bogota.gov.co/que-hacer/cultura/2026-12/planes-gratis-navidad-exposicion-cinemateca-de-bogota-diciembe-24-2026",
-    "category": null,
-    "date_start": "2026-12-24",
-    "date_end": "2026-12-24",
-    "place": "Cinemateca de Bogotá",
-    "is_free": 1,
-    "time_start": null,
-    "description": null,
-    "organizer": null,
-    "organizer_kind": null,
-    "image": "https://bogota.gov.co/sites/default/files/styles/proximos_eventos_300x169_/public/eventos/2026-12/planes-gratis-navidad-exposicion-cinemateca-de-bogota-diciembe-24-2026%20%281%29.png",
-    "city": "Bogotá"
-  },
-  {
     "id": "4a627e3f7d542f72",
     "source": "bogota_agenda_cultural",
     "origin": "tracked",
@@ -468,4 +450,4 @@ window.EVENTOS = [
     "city": "Bogotá"
   }
 ];
-window.EVENTOS_ACTUALIZADO = "2026-12-24";
+window.EVENTOS_ACTUALIZADO = "2026-12-25";
