@@ -486,15 +486,29 @@
   function renderHero() {
     var all = state.city === "todas";
     var inCity = function (e) { return all || e.city === state.city; };
-    var n = events.filter(function (e) { return inCity(e) && e.start <= today && e.end >= today; }).length;
+    var en = all ? " en Colombia" : " en " + state.city;
+    var w = state.when;
+    var inWhen = function (e) {
+      if (w === "hoy") return e.start <= today && e.end >= today;
+      if (w === "semana") return e.start <= addDays(today, 6) && e.end >= today;
+      if (w === "mes") return e.start <= endOfMonth(today) && e.end >= today;
+      return true;
+    };
+    var nHoy = events.filter(function (e) { return inCity(e) && e.start <= today && e.end >= today; }).length;
+    var n = events.filter(function (e) { return inCity(e) && inWhen(e); }).length;
     var upcoming = events.filter(function (e) { return inCity(e) && e.start > today; }).length;
-    var en = all ? "" : " en " + state.city;
-    var title = n === 0 ? (upcoming ? "Hoy no hay planes" + en + ", pero vienen " + upcoming + "." : "Hoy no hay planes registrados" + en + ".")
-              : n === 1 ? "Hoy hay 1 plan" + (all ? " en Colombia." : en + ".")
-              : "Hoy hay " + n + " planes" + (all ? " en Colombia." : en + ".");
+    var lead = w === "semana" ? "Esta semana" : w === "mes" ? "Este mes" : w === "todo" ? "" : "Hoy";
+    var title;
+    if (n === 0) {
+      title = w === "hoy" && upcoming ? "Hoy no hay planes" + en + ", pero vienen " + upcoming + "."
+            : (lead ? lead + " no hay planes registrados" : "No hay planes registrados") + en + ".";
+    } else {
+      var plan = n === 1 ? "1 plan" : n + " planes";
+      title = lead ? lead + " hay " + plan + en + "." : "Hay " + plan + en + ".";
+    }
     document.getElementById("hero-title").textContent = title;
     document.getElementById("hero-sub").textContent = cap(withDow(today));
-    document.getElementById("hero-btn").hidden = n === 0;
+    document.getElementById("hero-btn").hidden = nHoy === 0;
   }
 
   function render() {
