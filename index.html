@@ -392,6 +392,14 @@
 
   var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 
+  // Fotos libres (Wikimedia Commons) que usamos y su credito.
+  var PHOTO_CREDITS = [
+    { key: "Garabato_Carnaval_de_Barranquilla.jpg", page: "Garabato_Carnaval_de_Barranquilla.jpg", author: "Jdvillalobos", license: "CC BY 3.0" },
+    { key: "Feria_de_Cali_25.jpg", page: "Feria_de_Cali_25.jpg", author: "Elia Scudiero", license: "CC BY 2.0" },
+    { key: "Catedral_de_Manizales.jpg", page: "Catedral_de_Manizales.jpg", author: "Triángulo del Café Travel", license: "CC BY 2.0" },
+    { key: "Alumbrados_en_el_Rio_2008", page: "Alumbrados_en_el_Rio_2008-Medell%C3%ADn(10).jpg", author: "Jorge Luis Rosso Chaves", license: "CC BY 2.0" }
+  ];
+
   function ticket(e) {
     var li = el("li", "ticket");
     li.appendChild(stub(e));
@@ -400,7 +408,7 @@
     if (photo) {
       var img = el("img", "photo");
       img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
-      img.onerror = function () { img.remove(); };   // si la foto no carga, la boleta queda como antes
+      img.onerror = function () { img.remove(); var c = li.querySelector(".credit"); if (c) c.remove(); };   // si la foto no carga, la boleta queda como antes
       img.src = photo;
       body.appendChild(img);
     }
@@ -424,7 +432,18 @@
     if (state.city === "todas") tags.appendChild(el("span", "tag", e.city));
     if (e.category) tags.appendChild(el("span", "tag", e.category));
     if (tags.childNodes.length) body.appendChild(tags);
-    body.appendChild(el("p", "src", e.submitted ? "Publicado por " + e.organizer : "Ver en " + sourceHost(e.url)));
+    var srcLine = el("p", "src", e.submitted ? "Publicado por " + e.organizer : "Ver en " + sourceHost(e.url));
+    var cred = photo ? PHOTO_CREDITS.filter(function (c) { return photo.indexOf(c.key) !== -1; })[0] : null;
+    if (cred) {
+      // Fotos libres de Wikimedia Commons: la licencia exige dar el credito del autor.
+      var credit = el("span", "credit", " · Foto: ");
+      var cr = el("a", null, cred.author + ", " + cred.license);
+      cr.href = "https://commons.wikimedia.org/wiki/File:" + cred.page;
+      cr.target = "_blank"; cr.rel = "noopener noreferrer";
+      credit.appendChild(cr);
+      srcLine.appendChild(credit);
+    }
+    body.appendChild(srcLine);
     li.appendChild(body);
     return li;
   }
