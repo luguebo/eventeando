@@ -255,7 +255,7 @@
   <noscript><p>Esta página necesita JavaScript para mostrar los eventos.</p></noscript>
 
   <footer class="foot">
-    <p>Eventeando es un piloto sin fines comerciales. Reunimos planes de fuentes públicas y de organizadores, y cada evento enlaza a su fuente original, de donde también vienen las fotos. <a href="publicar.html">¿Organizas un evento? Publícalo gratis.</a> <a href="privacidad.html">Política de datos</a></p>
+    <p>Eventeando es un piloto sin fines comerciales. Reunimos planes de fuentes públicas y de organizadores, y cada evento enlaza a su fuente original, de donde también vienen las fotos, salvo las que suben los organizadores. <a href="publicar.html">¿Organizas un evento? Publícalo gratis.</a> <a href="privacidad.html">Política de datos</a> <a href="terminos.html">Términos para organizadores</a></p>
     <p id="updated"></p>
   </footer>
 </div>
@@ -353,6 +353,7 @@
   // Solo se muestran fotos por https; si la dirección no es válida, la boleta va sin foto.
   function photoUrl(u) {
     if (!u) return null;
+    if (/^fotos\/enviado-\d+\.jpg$/.test(u)) return u;  // foto subida por un organizador, alojada en este sitio
     try { var x = new URL(u); return x.protocol === "https:" ? x.href : null; }
     catch (err) { return null; }
   }

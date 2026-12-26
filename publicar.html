@@ -63,6 +63,9 @@
   .consent { display: flex; gap: .7rem; align-items: flex-start; padding: .9rem 1rem; border: 1.5px solid var(--line); border-radius: 12px; }
   .consent input { flex: none; width: 1.4rem; height: 1.4rem; margin: .1rem 0 0; accent-color: var(--terra); }
   .consent label { font-weight: 500; }
+  .photo-box { display: grid; gap: .6rem; justify-items: start; }
+  input[type=file] { max-width: 100%; font: inherit; }
+  .preview { max-width: 14rem; max-height: 10rem; border-radius: 12px; border: 1.5px solid var(--line); object-fit: cover; }
   .privacy { margin: 0; color: var(--muted); font-size: .9rem; }
   .btn {
     justify-self: start; min-height: 3rem; padding: .8rem 1.6rem; border: 0; border-radius: 999px;
@@ -162,6 +165,22 @@
       <p class="error" id="err-description" role="alert"></p>
     </div>
 
+    <div class="field">
+      <label for="photo">Foto del evento <span class="hint">(opcional)</span></label>
+      <span class="hint" id="hint-photo">Una imagen JPG o PNG, mejor horizontal. La reducimos antes de enviarla y no guardamos datos de la cámara ni la ubicación.</span>
+      <div class="photo-box">
+        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="hint-photo err-photo">
+        <img class="preview" id="preview" alt="Vista previa de la foto" hidden>
+        <button class="btn ghost" type="button" id="photo-remove" hidden>Quitar la foto</button>
+      </div>
+      <p class="error" id="err-photo" role="alert"></p>
+      <div class="consent" id="photo-consent" hidden>
+        <input type="checkbox" id="photo_rights" name="photo_rights" aria-describedby="err-photo_rights">
+        <label for="photo_rights">Confirmo que la foto es mía o que tengo permiso para usarla, y autorizo a Eventeando a mostrarla junto a este evento.</label>
+      </div>
+      <p class="error" id="err-photo_rights" role="alert"></p>
+    </div>
+
     <fieldset class="field" aria-describedby="err-organizer_kind">
       <legend>¿Quién organiza?</legend>
       <div class="choices">
@@ -203,6 +222,14 @@
       <p class="error" id="err-consent" role="alert"></p>
     </div>
 
+    <div class="field">
+      <div class="consent">
+        <input type="checkbox" id="terms" name="terms" aria-describedby="err-terms">
+        <label for="terms">Acepto los <a href="terminos.html" target="_blank" rel="noopener">términos para organizadores</a>, incluido que puedes retirar mi evento o mi foto si alguien reclama derechos sobre ellos.</label>
+      </div>
+      <p class="error" id="err-terms" role="alert"></p>
+    </div>
+
     <p class="formerror" id="formerror" role="alert"></p>
     <button class="btn" type="submit" id="send">Enviar evento</button>
   </form>
@@ -240,6 +267,57 @@
   var desc = document.getElementById("description");
   desc.addEventListener("input", function () { document.getElementById("count").textContent = String(desc.value.length); });
 
+  // Foto: se reduce en el navegador (maximo 1200 px, JPEG de menos de 240 KB) antes de enviarla.
+  // Al volver a dibujarla se pierden los datos de la camara y la ubicacion.
+  var photoData = null;
+  var photoInput = document.getElementById("photo"), preview = document.getElementById("preview");
+  var photoRemove = document.getElementById("photo-remove"), photoConsent = document.getElementById("photo-consent");
+
+  function setPhoto(base64) {
+    photoData = base64;
+    preview.hidden = photoRemove.hidden = photoConsent.hidden = !base64;
+    if (base64) preview.src = "data:image/jpeg;base64," + base64;
+    else { preview.removeAttribute("src"); document.getElementById("photo_rights").checked = false; photoInput.value = ""; }
+  }
+
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("formato")); };
+      img.src = url;
+    });
+  }
+
+  function shrink(img) {
+    var side = 1200, out = null;
+    for (var round = 0; round < 3 && !out; round++, side = Math.round(side * 0.75)) {
+      var k = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
+      var c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      var qs = [0.85, 0.75, 0.65, 0.55];
+      for (var i = 0; i < qs.length && !out; i++) {
+        var url = c.toDataURL("image/jpeg", qs[i]);
+        if (Math.floor((url.length - 23) * 3 / 4) <= 240000) out = url.slice(url.indexOf(",") + 1);
+      }
+    }
+    return out;
+  }
+
+  photoInput.addEventListener("change", function () {
+    var errp = document.getElementById("err-photo"), f = photoInput.files && photoInput.files[0];
+    errp.textContent = "";
+    if (!f) { setPhoto(null); return; }
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { setPhoto(null); errp.textContent = "Usa una imagen JPG o PNG."; return; }
+    if (f.size > 25 * 1024 * 1024) { setPhoto(null); errp.textContent = "La imagen es demasiado grande. Prueba con otra."; return; }
+    loadImage(f).then(function (img) {
+      var b = shrink(img);
+      if (!b) { setPhoto(null); errp.textContent = "No pudimos reducir la foto. Prueba con otra."; } else setPhoto(b);
+    }).catch(function () { setPhoto(null); errp.textContent = "No pudimos leer esa imagen. Usa un archivo JPG o PNG."; });
+  });
+  photoRemove.addEventListener("click", function () { setPhoto(null); document.getElementById("err-photo").textContent = ""; photoInput.focus(); });
+
   function clearErrors() {
     document.querySelectorAll(".error").forEach(function (p) { p.textContent = ""; });
     document.querySelectorAll("[aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
@@ -267,6 +345,9 @@
     data.cost = cost ? cost.value : "";
     data.organizer_kind = kind ? kind.value : "";
     data.consent = document.getElementById("consent").checked;
+    data.terms = document.getElementById("terms").checked;
+    data.photo = photoData || "";
+    data.photo_rights = document.getElementById("photo_rights").checked;
     data.website = document.getElementById("website").value;
     return data;
   }
@@ -307,7 +388,7 @@
   });
 
   document.getElementById("another").addEventListener("click", function () {
-    form.reset(); clearErrors();
+    form.reset(); clearErrors(); setPhoto(null);
     document.getElementById("count").textContent = "0";
     document.getElementById("done").hidden = true;
     form.hidden = false;
