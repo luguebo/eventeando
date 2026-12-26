@@ -124,6 +124,10 @@
   }
   .pill:hover { border-color: var(--terra); }
   .pill[aria-pressed="true"] { background: var(--sel-bg); border-color: var(--sel-bg); color: var(--sel-fg); font-weight: 600; }
+  .daypick { align-items: center; gap: .6rem; }
+  .daypick label { font-size: .95rem; font-weight: 500; }
+  .daypick input { padding: .4rem .7rem; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-size: .95rem; }
+  .daypick input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .divider { width: 1px; align-self: stretch; background: var(--line); }
   .pill:focus-visible, .link-btn:focus-visible, .search input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
@@ -247,6 +251,11 @@
       <span class="divider" aria-hidden="true"></span>
       <div class="seg" id="seg-price" role="group" aria-label="Costo"></div>
     </div>
+    <div class="row daypick">
+      <label for="day">Un día concreto</label>
+      <input type="date" id="day">
+      <button type="button" class="link-btn" id="day-clear" hidden>Quitar el día</button>
+    </div>
     <div class="chips" id="chips" role="group" aria-label="Tipo de plan"></div>
   </section>
 
@@ -285,7 +294,7 @@
   var plain = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
 
   /* ---------- Estado ---------- */
-  var state = { q: "", city: "todas", when: "semana", price: "todos", cat: "todas" };
+  var state = { q: "", city: "todas", when: "semana", day: "", price: "todos", cat: "todas" };
   var events = [];
   var today = iso(new Date());
 
@@ -316,9 +325,10 @@
 
   function matches(e) {
     if (state.city !== "todas" && e.city !== state.city) return false;
-    if (state.when === "hoy" && !(e.start <= today && e.end >= today)) return false;
-    if (state.when === "semana" && !(e.start <= addDays(today, 6) && e.end >= today)) return false;
-    if (state.when === "mes" && !(e.start <= endOfMonth(today) && e.end >= today)) return false;
+    if (state.day) { if (!(e.start <= state.day && e.end >= state.day)) return false; }
+    else if (state.when === "hoy" && !(e.start <= today && e.end >= today)) return false;
+    else if (state.when === "semana" && !(e.start <= addDays(today, 6) && e.end >= today)) return false;
+    else if (state.when === "mes" && !(e.start <= endOfMonth(today) && e.end >= today)) return false;
     if (state.price === "gratis" && e.free !== 1) return false;
     if (state.price === "pago" && e.free !== 0) return false;
     if (state.cat === "__otros" && e.category) return false;
@@ -490,6 +500,7 @@
     var en = all ? " en Colombia" : " en " + state.city;
     var w = state.when;
     var inWhen = function (e) {
+      if (state.day) return e.start <= state.day && e.end >= state.day;
       if (w === "hoy") return e.start <= today && e.end >= today;
       if (w === "semana") return e.start <= addDays(today, 6) && e.end >= today;
       if (w === "mes") return e.start <= endOfMonth(today) && e.end >= today;
@@ -498,10 +509,11 @@
     var nHoy = events.filter(function (e) { return inCity(e) && e.start <= today && e.end >= today; }).length;
     var n = events.filter(function (e) { return inCity(e) && inWhen(e); }).length;
     var upcoming = events.filter(function (e) { return inCity(e) && e.start > today; }).length;
-    var lead = w === "semana" ? "Esta semana" : w === "mes" ? "Este mes" : w === "todo" ? "" : "Hoy";
+    var lead = state.day ? (state.day === today ? "Hoy" : "El " + withDow(state.day))
+             : w === "semana" ? "Esta semana" : w === "mes" ? "Este mes" : w === "todo" ? "" : "Hoy";
     var title;
     if (n === 0) {
-      title = w === "hoy" && upcoming ? "Hoy no hay planes" + en + ", pero vienen " + upcoming + "."
+      title = !state.day && w === "hoy" && upcoming ? "Hoy no hay planes" + en + ", pero vienen " + upcoming + "."
             : (lead ? lead + " no hay planes registrados" : "No hay planes registrados") + en + ".";
     } else {
       var plan = n === 1 ? "1 plan" : n + " planes";
@@ -519,6 +531,10 @@
     document.getElementById("pilot").textContent = "Piloto en " + (cs.length > 1 ? cs.slice(0, -1).join(", ") + " y " + cs[cs.length - 1] : (cs[0] || "Bogotá"));
     renderHero();
     pills(document.getElementById("seg-when"), WHEN, "when");
+    if (state.day) document.querySelectorAll("#seg-when .pill").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    var dayInput = document.getElementById("day");
+    dayInput.value = state.day;
+    document.getElementById("day-clear").hidden = !state.day;
     pills(document.getElementById("seg-price"), PRICE, "price");
     pills(document.getElementById("chips"), categories(), "cat");
 
@@ -546,6 +562,7 @@
     if (pill) {
       var key = pill.dataset.key;
       state[key] = pill.dataset.value;
+      if (key === "when") state.day = "";
       if (key === "city") {
         state.cat = "todas";
         // Si en la ciudad elegida no hay nada en el periodo actual, se muestra todo lo que viene.
@@ -554,12 +571,17 @@
       render();
       return;
     }
-    if (ev.target.id === "hero-btn") { state.when = "hoy"; render(); document.getElementById("count").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (ev.target.id === "day-clear") { state.day = ""; render(); return; }
+    if (ev.target.id === "hero-btn") { state.when = "hoy"; state.day = ""; render(); document.getElementById("count").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     if (ev.target.id === "reset") {
-      state = { q: "", city: state.city, when: "todo", price: "todos", cat: "todas" };
+      state = { q: "", city: state.city, when: "todo", day: "", price: "todos", cat: "todas" };
       document.getElementById("q").value = "";
       render();
     }
+  });
+  document.getElementById("day").addEventListener("change", function (ev) {
+    state.day = /^\d{4}-\d{2}-\d{2}$/.test(ev.target.value) && ev.target.value >= today ? ev.target.value : "";
+    render();
   });
   document.getElementById("q").addEventListener("input", function (ev) {
     state.q = plain(ev.target.value.trim());
@@ -569,6 +591,8 @@
   /* ---------- Arranque ---------- */
   load().then(function (raw) {
     events = normalize(raw);
+    var dayInput = document.getElementById("day"), last = events.reduce(function (m, e) { return e.end > m ? e.end : m; }, today);
+    dayInput.min = today; dayInput.max = last;
     if (!events.some(matches)) state.when = "todo";
     render();
     var up = window.EVENTOS_ACTUALIZADO;
